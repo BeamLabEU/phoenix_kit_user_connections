@@ -8,7 +8,7 @@ defmodule PhoenixKitUserConnections.Migrations do
   ## What V1 is
 
   An ADOPTION step for the six tables core's chain creates for this module:
-  `phoenix_kit_user_follows`, `phoenix_kit_user_follows_history`, `phoenix_kit_user_connections`, `phoenix_kit_user_connections_history`, `phoenix_kit_user_blocks` and `phoenix_kit_user_blocks_history`. Their shape is core's V135 baseline plus V188, the three unique indexes (one follow per pair, one block per pair, one connection per requester and recipient) that V188 creates after removing duplicate rows. The statements below re-state what a fresh core install builds today, with core's exact object names. The `:phoenix_kit` floor (3.5.0, held by `test/core_pin_conformance_test.exs`) is well past V188 (core 2.22.3): on an older core, V1's unique indexes would meet those duplicates and fail.
+  `phoenix_kit_user_follows`, `phoenix_kit_user_follows_history`, `phoenix_kit_user_connections`, `phoenix_kit_user_connections_history`, `phoenix_kit_user_blocks` and `phoenix_kit_user_blocks_history`. Their shape is core's V135 baseline plus V188, the three unique indexes (one follow per pair, one block per pair, one connection per requester and recipient) that V188 creates after removing duplicate rows. The statements below re-state what a fresh core install builds today, with core's exact object names. The `:phoenix_kit` floor (3.10.0, held by `test/core_pin_conformance_test.exs`) is well past V188 (core 2.22.3): on an older core, V1's unique indexes would meet those duplicates and fail.
 
     * On every existing install the tables are already there: each `CREATE
       TABLE IF NOT EXISTS`, guarded `DO $$ … pg_constraint … $$` block and

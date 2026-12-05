@@ -54,10 +54,17 @@ newer than the Codex and Vibe reviews). Done as the pre-release pass for 0.5.0.
   post-release commits went undocumented until release time. AGENTS.md
   deliberately keeps CHANGELOG entries in the release commit, so this stays
   as is. The 0.5.0 entry was written from `git log 0.4.0..HEAD`.
+- **NITPICK (fixed, after the first pass):** AGENTS.md's Testing section still
+  said `test_helper.exs` excludes `:requires_module_chain_check` against a core
+  without `ModuleChainCheck`. `0356838` removed that exclusion, so the sentence
+  now ends at the `:integration` exclusion.
 - No BUG findings.
 
 ## Release readiness
 
-0.5.0 (minor: the raised core floor drops hosts on core 2.65–3.4). The version
+0.5.0 (minor: the raised core floor drops hosts on older cores). After this
+review the maintainer raised the floor further, to `>= 3.10.0 and < 4.0.0`
+(the locked core, which the gate and tests ran against). The pin test,
+AGENTS.md, README, migrations moduledoc and the 0.5.0 CHANGELOG entry follow it. The version
 bump and CHANGELOG entry are in the release commit. Gate result is in the
 commit message.

@@ -19,7 +19,7 @@ Add to your `mix.exs` dependencies:
 {:phoenix_kit_user_connections, "~> 0.5"}
 ```
 
-Requires `phoenix_kit` 3.5.0 or later (any core 3.x).
+Requires `phoenix_kit` 3.10.0 or later (any core 3.x).
 
 The module is auto-discovered by PhoenixKit at startup — no additional
 configuration needed. Run `mix phoenix_kit.update` after adding or upgrading it:
