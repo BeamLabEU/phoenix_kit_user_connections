@@ -2,6 +2,18 @@
 
 All notable changes to PhoenixKitUserConnections will be documented in this file.
 
+## 0.5.0 - 2026-12-05
+
+### Changed
+
+- **Requires `phoenix_kit` `>= 3.5.0 and < 4.0.0`** (was `>= 2.65.0 and < 4.0.0`): 3.5.0 is the minimum core every PhoenixKit module now requires. Hosts still on core 2.x or 3.0–3.4 stay on 0.4.0 until they upgrade core. No code or migration changes; the module's chain stays at V1.
+- The test suite no longer detects older cores: core 3.5.0 ships `PhoenixKit.TestSupport.ModuleChainCheck` and the `expected_schema/0` callback, so the migration and manifest tests always run against a reachable database.
+- Locked dependencies refreshed to an advisory-clean set, including `db_connection` 2.10.3 (EEF-CVE-2026-133555), `mdex` 0.15.1 with `mdex_native` 0.3.6 (the 0.14.x advisories) and `yaml_elixir` 2.13.0 (EEF-CVE-2026-140436). This changes this repository's lockfile only. Host applications resolve their own versions, so run `mix deps.update` there for the same fixes.
+
+### Fixed
+
+- README: the install snippet asked for `~> 0.2`; it now asks for `~> 0.5` and says which core is required, that `mix phoenix_kit.update` runs the module's migrations, and where to mount the user page.
+
 ## 0.4.0 - 2026-10-27
 
 ### Added
