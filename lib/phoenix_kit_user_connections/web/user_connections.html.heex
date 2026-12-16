@@ -19,17 +19,17 @@
       active_tab={@tab}
       class="flex-nowrap w-max max-w-full mx-auto"
       tabs={[
-        %{id: "followers", label: "Followers", patch: PhoenixKit.Utils.Routes.path("/profile/connections?tab=followers"), badge: @followers_count},
-        %{id: "following", label: "Following", patch: PhoenixKit.Utils.Routes.path("/profile/connections?tab=following"), badge: @following_count},
-        %{id: "connections", label: "Connections", patch: PhoenixKit.Utils.Routes.path("/profile/connections?tab=connections"), badge: @connections_count},
+        %{id: "followers", label: gettext("Followers"), patch: PhoenixKit.Utils.Routes.path("/profile/connections?tab=followers"), badge: @followers_count},
+        %{id: "following", label: gettext("Following"), patch: PhoenixKit.Utils.Routes.path("/profile/connections?tab=following"), badge: @following_count},
+        %{id: "connections", label: gettext("Connections"), patch: PhoenixKit.Utils.Routes.path("/profile/connections?tab=connections"), badge: @connections_count},
         %{
           id: "requests",
-          label: "Requests",
+          label: gettext("Requests"),
           patch: PhoenixKit.Utils.Routes.path("/profile/connections?tab=requests"),
           badge: if(@pending_count > 0, do: @pending_count),
           badge_class: "badge-warning"
         },
-        %{id: "blocked", label: "Blocked", patch: PhoenixKit.Utils.Routes.path("/profile/connections?tab=blocked"), badge: @blocked_count}
+        %{id: "blocked", label: gettext("Blocked"), patch: PhoenixKit.Utils.Routes.path("/profile/connections?tab=blocked"), badge: @blocked_count}
       ]}
     />
   </div>
@@ -41,12 +41,12 @@
       <div class="card bg-base-100 shadow-xl">
         <div class="card-body">
           <h2 class="card-title text-xl mb-4">
-            <.icon name="hero-user-group" class="w-5 h-5" /> Your Followers
+            <.icon name="hero-user-group" class="w-5 h-5" /> {gettext("Your Followers")}
           </h2>
           <%= if Enum.empty?(@items) do %>
             <div class="text-center py-8 text-base-content/50">
               <.icon name="hero-user-group" class="w-12 h-12 mx-auto mb-2 opacity-50" />
-              <p>No followers yet</p>
+              <p>{gettext("No followers yet")}</p>
             </div>
           <% else %>
             <div class="space-y-3">
@@ -61,7 +61,7 @@
                     <div class="min-w-0">
                       <p class="font-medium truncate">{follow.follower.email}</p>
                       <p class="text-sm text-base-content/50">
-                        Followed you <.time_ago datetime={follow.inserted_at} />
+                        {gettext("Followed you")} <.time_ago datetime={follow.inserted_at} />
                       </p>
                     </div>
                   </div>
@@ -78,12 +78,12 @@
       <div class="card bg-base-100 shadow-xl">
         <div class="card-body">
           <h2 class="card-title text-xl mb-4">
-            <.icon name="hero-user-plus" class="w-5 h-5" /> People You Follow
+            <.icon name="hero-user-plus" class="w-5 h-5" /> {gettext("People You Follow")}
           </h2>
           <%= if Enum.empty?(@items) do %>
             <div class="text-center py-8 text-base-content/50">
               <.icon name="hero-user-plus" class="w-12 h-12 mx-auto mb-2 opacity-50" />
-              <p>You're not following anyone yet</p>
+              <p>{gettext("You're not following anyone yet")}</p>
             </div>
           <% else %>
             <div class="space-y-3">
@@ -98,7 +98,7 @@
                     <div class="min-w-0">
                       <p class="font-medium truncate">{follow.followed.email}</p>
                       <p class="text-sm text-base-content/50">
-                        Following since <.time_ago datetime={follow.inserted_at} />
+                        {gettext("Following since")} <.time_ago datetime={follow.inserted_at} />
                       </p>
                     </div>
                   </div>
@@ -107,7 +107,7 @@
                     phx-click="unfollow"
                     phx-value-uuid={follow.followed.uuid}
                   >
-                    Unfollow
+                    {gettext("Unfollow")}
                   </button>
                 </div>
               <% end %>
@@ -122,12 +122,12 @@
       <div class="card bg-base-100 shadow-xl">
         <div class="card-body">
           <h2 class="card-title text-xl mb-4">
-            <.icon name="hero-users" class="w-5 h-5" /> Your Connections
+            <.icon name="hero-users" class="w-5 h-5" /> {gettext("Your Connections")}
           </h2>
           <%= if Enum.empty?(@items) do %>
             <div class="text-center py-8 text-base-content/50">
               <.icon name="hero-users" class="w-12 h-12 mx-auto mb-2 opacity-50" />
-              <p>No connections yet</p>
+              <p>{gettext("No connections yet")}</p>
             </div>
           <% else %>
             <div class="space-y-3">
@@ -147,7 +147,7 @@
                     <div class="min-w-0">
                       <p class="font-medium truncate">{other_user.email}</p>
                       <p class="text-sm text-base-content/50">
-                        Connected <.time_ago datetime={connection.responded_at} />
+                        {gettext("Connected")} <.time_ago datetime={connection.responded_at} />
                       </p>
                     </div>
                   </div>
@@ -156,7 +156,7 @@
                     phx-click="remove_connection"
                     phx-value-uuid={other_user.uuid}
                   >
-                    Remove
+                    {gettext("Remove")}
                   </button>
                 </div>
               <% end %>
@@ -172,12 +172,12 @@
         <div class="card bg-base-100 shadow-xl">
           <div class="card-body">
             <h2 class="card-title text-xl mb-4">
-              <.icon name="hero-inbox" class="w-5 h-5" /> Incoming Requests
+              <.icon name="hero-inbox" class="w-5 h-5" /> {gettext("Incoming Requests")}
             </h2>
             <%= if Enum.empty?(@incoming_requests) do %>
               <div class="text-center py-8 text-base-content/50">
                 <.icon name="hero-inbox" class="w-12 h-12 mx-auto mb-2 opacity-50" />
-                <p>No pending requests</p>
+                <p>{gettext("No pending requests")}</p>
               </div>
             <% else %>
               <div class="space-y-3">
@@ -194,7 +194,7 @@
                       <div class="min-w-0">
                         <p class="font-medium truncate">{request.requester.email}</p>
                         <p class="text-sm text-base-content/50">
-                          Requested <.time_ago datetime={request.requested_at} />
+                          {gettext("Requested")} <.time_ago datetime={request.requested_at} />
                         </p>
                       </div>
                     </div>
@@ -204,14 +204,14 @@
                         phx-click="accept_request"
                         phx-value-id={request.uuid}
                       >
-                        Accept
+                        {gettext("Accept")}
                       </button>
                       <button
                         class="btn btn-sm btn-outline btn-error"
                         phx-click="reject_request"
                         phx-value-id={request.uuid}
                       >
-                        Reject
+                        {gettext("Reject")}
                       </button>
                     </div>
                   </div>
@@ -224,12 +224,12 @@
         <div class="card bg-base-100 shadow-xl">
           <div class="card-body">
             <h2 class="card-title text-xl mb-4">
-              <.icon name="hero-paper-airplane" class="w-5 h-5" /> Sent Requests
+              <.icon name="hero-paper-airplane" class="w-5 h-5" /> {gettext("Sent Requests")}
             </h2>
             <%= if Enum.empty?(@outgoing_requests) do %>
               <div class="text-center py-8 text-base-content/50">
                 <.icon name="hero-paper-airplane" class="w-12 h-12 mx-auto mb-2 opacity-50" />
-                <p>No pending outgoing requests</p>
+                <p>{gettext("No pending outgoing requests")}</p>
               </div>
             <% else %>
               <div class="space-y-3">
@@ -246,7 +246,7 @@
                       <div class="min-w-0">
                         <p class="font-medium truncate">{request.recipient.email}</p>
                         <p class="text-sm text-base-content/50">
-                          Sent <.time_ago datetime={request.requested_at} />
+                          {gettext("Sent")} <.time_ago datetime={request.requested_at} />
                         </p>
                       </div>
                     </div>
@@ -255,7 +255,7 @@
                       phx-click="cancel_request"
                       phx-value-id={request.uuid}
                     >
-                      Cancel
+                      {gettext("Cancel")}
                     </button>
                   </div>
                 <% end %>
@@ -271,12 +271,12 @@
       <div class="card bg-base-100 shadow-xl">
         <div class="card-body">
           <h2 class="card-title text-xl mb-4">
-            <.icon name="hero-no-symbol" class="w-5 h-5" /> Blocked Users
+            <.icon name="hero-no-symbol" class="w-5 h-5" /> {gettext("Blocked Users")}
           </h2>
           <%= if Enum.empty?(@items) do %>
             <div class="text-center py-8 text-base-content/50">
               <.icon name="hero-no-symbol" class="w-12 h-12 mx-auto mb-2 opacity-50" />
-              <p>No blocked users</p>
+              <p>{gettext("No blocked users")}</p>
             </div>
           <% else %>
             <div class="space-y-3">
@@ -291,10 +291,10 @@
                     <div class="min-w-0">
                       <p class="font-medium truncate">{block.blocked.email}</p>
                       <p class="text-sm text-base-content/50">
-                        Blocked <.time_ago datetime={block.inserted_at} />
+                        {pgettext("blocked on a date", "Blocked")} <.time_ago datetime={block.inserted_at} />
                       </p>
                       <%= if block.reason do %>
-                        <p class="text-xs text-base-content/40">Reason: {block.reason}</p>
+                        <p class="text-xs text-base-content/40">{gettext("Reason: %{reason}", reason: block.reason)}</p>
                       <% end %>
                     </div>
                   </div>
@@ -303,7 +303,7 @@
                     phx-click="unblock"
                     phx-value-uuid={block.blocked.uuid}
                   >
-                    Unblock
+                    {gettext("Unblock")}
                   </button>
                 </div>
               <% end %>
