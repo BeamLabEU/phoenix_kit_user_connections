@@ -41,6 +41,7 @@ defmodule PhoenixKitUserConnections do
   """
 
   use PhoenixKit.Module
+  use Gettext, backend: PhoenixKitUserConnections.Gettext
 
   import Ecto.Query, warn: false
   require Logger
@@ -84,14 +85,20 @@ defmodule PhoenixKitUserConnections do
     }
   end
 
-  @doc "Returns stats for the module card on the admin Modules page."
+  @doc """
+  Returns stats for the module card on the admin Modules page.
+
+  Core looks each label up in its own catalogue, which has no entry for these,
+  so the labels are translated here, in the reader's locale, with this
+  module's backend; core then shows them unchanged.
+  """
   def module_stats do
     config = get_config()
 
     [
-      %{label: "Follows", value: config[:follows_count] || 0},
-      %{label: "Connections", value: config[:connections_count] || 0},
-      %{label: "Blocks", value: config[:blocks_count] || 0}
+      %{label: gettext("Follows"), value: config[:follows_count] || 0},
+      %{label: gettext("Connections"), value: config[:connections_count] || 0},
+      %{label: gettext("Blocks"), value: config[:blocks_count] || 0}
     ]
   end
 
@@ -122,9 +129,13 @@ defmodule PhoenixKitUserConnections do
   def permission_metadata do
     %{
       key: "connections",
-      label: "Connections",
+      # Core shows the label through this backend in the permissions matrix.
+      # It does not translate the description (it reads it as plain text), so
+      # that stays English.
+      label: gettext_noop("Connections"),
       icon: "hero-link",
-      description: "Social relationships with follows, mutual connections, and blocking"
+      description: "Social relationships with follows, mutual connections, and blocking",
+      gettext_backend: PhoenixKitUserConnections.Gettext
     }
   end
 
@@ -133,7 +144,8 @@ defmodule PhoenixKitUserConnections do
     [
       Tab.new!(
         id: :admin_connections,
-        label: "Connections",
+        label: gettext_noop("Connections"),
+        gettext_backend: PhoenixKitUserConnections.Gettext,
         icon: "hero-link",
         path: "connections",
         priority: 600,

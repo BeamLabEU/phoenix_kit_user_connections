@@ -4,6 +4,11 @@ defmodule PhoenixKitUserConnections.Web.UserConnections do
   """
 
   use PhoenixKitWeb, :live_view
+  # After the line above on purpose: it already does `use Gettext, backend:
+  # PhoenixKitWeb.Gettext`, and the backend of the macros is the one given by
+  # the LAST `use Gettext`, so every `gettext/1` below answers from this
+  # module's catalogue and not core's.
+  use Gettext, backend: PhoenixKitUserConnections.Gettext
 
   alias PhoenixKit.Settings
   alias PhoenixKit.Utils.Routes
@@ -23,8 +28,8 @@ defmodule PhoenixKitUserConnections.Web.UserConnections do
       # a routed LiveView — loading it here as well would just be a wasted query.
       socket =
         socket
-        |> assign(:page_title, "My Connections")
-        |> assign(:page_subtitle, "Manage your followers, following, and connections")
+        |> assign(:page_title, gettext("My Connections"))
+        |> assign(:page_subtitle, gettext("Manage your followers, following, and connections"))
         |> assign(:project_title, project_title)
         |> assign(:current_user, current_user)
         |> assign(:tab, @default_tab)
@@ -32,7 +37,10 @@ defmodule PhoenixKitUserConnections.Web.UserConnections do
 
       {:ok, socket}
     else
-      message = if current_user, do: "Connections module is disabled", else: "Please log in"
+      message =
+        if current_user,
+          do: gettext("Connections module is disabled"),
+          else: gettext("Please log in")
 
       {:ok,
        socket
@@ -67,12 +75,12 @@ defmodule PhoenixKitUserConnections.Web.UserConnections do
       {:ok, _} ->
         {:noreply,
          socket
-         |> put_flash(:info, "Unfollowed successfully")
+         |> put_flash(:info, gettext("Unfollowed successfully"))
          |> load_counts()
          |> load_tab_data(socket.assigns.tab)}
 
       {:error, _} ->
-        {:noreply, put_flash(socket, :error, "Failed to unfollow")}
+        {:noreply, put_flash(socket, :error, gettext("Failed to unfollow"))}
     end
   end
 
@@ -82,12 +90,12 @@ defmodule PhoenixKitUserConnections.Web.UserConnections do
       {:ok, _} ->
         {:noreply,
          socket
-         |> put_flash(:info, "Connection accepted!")
+         |> put_flash(:info, gettext("Connection accepted!"))
          |> load_counts()
          |> load_tab_data(socket.assigns.tab)}
 
       {:error, _} ->
-        {:noreply, put_flash(socket, :error, "Failed to accept request")}
+        {:noreply, put_flash(socket, :error, gettext("Failed to accept request"))}
     end
   end
 
@@ -97,12 +105,12 @@ defmodule PhoenixKitUserConnections.Web.UserConnections do
       {:ok, _} ->
         {:noreply,
          socket
-         |> put_flash(:info, "Connection rejected")
+         |> put_flash(:info, gettext("Connection rejected"))
          |> load_counts()
          |> load_tab_data(socket.assigns.tab)}
 
       {:error, _} ->
-        {:noreply, put_flash(socket, :error, "Failed to reject request")}
+        {:noreply, put_flash(socket, :error, gettext("Failed to reject request"))}
     end
   end
 
@@ -112,12 +120,12 @@ defmodule PhoenixKitUserConnections.Web.UserConnections do
       {:ok, _} ->
         {:noreply,
          socket
-         |> put_flash(:info, "Connection removed")
+         |> put_flash(:info, gettext("Connection removed"))
          |> load_counts()
          |> load_tab_data(socket.assigns.tab)}
 
       {:error, _} ->
-        {:noreply, put_flash(socket, :error, "Failed to remove connection")}
+        {:noreply, put_flash(socket, :error, gettext("Failed to remove connection"))}
     end
   end
 
@@ -127,12 +135,12 @@ defmodule PhoenixKitUserConnections.Web.UserConnections do
       {:ok, _} ->
         {:noreply,
          socket
-         |> put_flash(:info, "Request cancelled")
+         |> put_flash(:info, gettext("Request cancelled"))
          |> load_counts()
          |> load_tab_data(socket.assigns.tab)}
 
       {:error, _} ->
-        {:noreply, put_flash(socket, :error, "Failed to cancel request")}
+        {:noreply, put_flash(socket, :error, gettext("Failed to cancel request"))}
     end
   end
 
@@ -142,12 +150,12 @@ defmodule PhoenixKitUserConnections.Web.UserConnections do
       {:ok, _} ->
         {:noreply,
          socket
-         |> put_flash(:info, "User unblocked")
+         |> put_flash(:info, gettext("User unblocked"))
          |> load_counts()
          |> load_tab_data(socket.assigns.tab)}
 
       {:error, _} ->
-        {:noreply, put_flash(socket, :error, "Failed to unblock user")}
+        {:noreply, put_flash(socket, :error, gettext("Failed to unblock user"))}
     end
   end
 

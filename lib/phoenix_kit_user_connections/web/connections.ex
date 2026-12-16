@@ -4,6 +4,11 @@ defmodule PhoenixKitUserConnections.Web.Connections do
   """
 
   use PhoenixKitWeb, :live_view
+  # After the line above on purpose: it already does `use Gettext, backend:
+  # PhoenixKitWeb.Gettext`, and the backend of the macros is the one given by
+  # the LAST `use Gettext`, so every `gettext/1` below answers from this
+  # module's catalogue and not core's.
+  use Gettext, backend: PhoenixKitUserConnections.Gettext
 
   alias PhoenixKit.Settings
   alias PhoenixKit.Users.Auth.Scope
@@ -17,13 +22,13 @@ defmodule PhoenixKitUserConnections.Web.Connections do
       not PhoenixKitUserConnections.enabled?() ->
         {:ok,
          socket
-         |> put_flash(:error, "Connections module is not enabled")
+         |> put_flash(:error, gettext("Connections module is not enabled"))
          |> push_navigate(to: Routes.path("/admin"))}
 
       not (scope && Scope.has_module_access?(scope, "connections")) ->
         {:ok,
          socket
-         |> put_flash(:error, "Access denied")
+         |> put_flash(:error, gettext("Access denied"))
          |> push_navigate(to: Routes.path("/admin"))}
 
       true ->
@@ -31,8 +36,8 @@ defmodule PhoenixKitUserConnections.Web.Connections do
 
         socket =
           socket
-          |> assign(:page_title, "Connections")
-          |> assign(:page_subtitle, "Social relationships overview and management")
+          |> assign(:page_title, gettext("Connections"))
+          |> assign(:page_subtitle, gettext("Social relationships overview and management"))
           |> assign(:project_title, project_title)
           |> load_stats()
 
@@ -49,7 +54,7 @@ defmodule PhoenixKitUserConnections.Web.Connections do
   def handle_event("toggle_enabled", _params, socket) do
     case check_authorization(socket) do
       {:error, :unauthorized} ->
-        {:noreply, put_flash(socket, :error, "Not authorized")}
+        {:noreply, put_flash(socket, :error, gettext("Not authorized"))}
 
       :ok ->
         do_toggle_enabled(socket)
@@ -72,12 +77,15 @@ defmodule PhoenixKitUserConnections.Web.Connections do
          socket
          |> put_flash(
            :info,
-           if(new_value, do: "Connections enabled", else: "Connections disabled")
+           if(new_value,
+             do: gettext("Connections enabled"),
+             else: gettext("Connections disabled")
+           )
          )
          |> assign(:enabled, new_value)}
 
       {:error, _} ->
-        {:noreply, put_flash(socket, :error, "Failed to update setting")}
+        {:noreply, put_flash(socket, :error, gettext("Failed to update setting"))}
     end
   end
 

@@ -52,9 +52,13 @@ Repo-local aliases:
 - Module key `"connections"`, tab id `:admin_connections`, URL segment `connections`. Multi-word segments use hyphens.
 - Paths: every URL goes through `PhoenixKit.Utils.Routes.path/1` (`Routes.path("/admin")`, `Routes.path("/profile/connections?tab=…")`); never hardcode a prefix or locale. `<.nav_tabs>` passes `:patch` through verbatim, so tab URLs are wrapped in `Routes.path/1` at the call site.
 - Routing: the admin page is registered with `live_view: {Web.Connections, :index}` on the tab; core compiles it into `live_session :phoenix_kit_admin` and applies the admin layout via `on_mount`. Never hand-register plugin routes in a host router, and never put `live_view:` and a route module on the same path. Core's `guides/custom-admin-pages.md` is the reference. `Web.UserConnections` is the exception: the module registers no route for it and its tab strip assumes `/profile/connections?tab=…`, so a host mounts it at that path inside core's authenticated `live_session`.
-- LiveView macro: both LiveViews `use PhoenixKitWeb, :live_view` with colocated `.html.heex` templates and no `LayoutWrapper`.
+- LiveView macro: both LiveViews `use PhoenixKitWeb, :live_view` with colocated `.html.heex` templates and no `LayoutWrapper`, then `use Gettext, backend: PhoenixKitUserConnections.Gettext` **after it**: the macro already does `use Gettext, backend: PhoenixKitWeb.Gettext`, and with gettext 1.x the backend of `gettext/1` and friends is the last `use Gettext`, so the second line moves every call to this module's catalogue (verified: a LiveView with both lines compiles and answers `et` from this backend). Swap the two lines and the pages silently show core's catalogue.
 - Page headers: the admin page sets `@page_title`/`@page_subtitle` and core's admin navbar renders them. The user page renders its own `<header>` from the same assigns because the authenticated dashboard layout does not surface them.
-- Gettext: none. Every UI string is a literal; there is no `priv/gettext` and no extract/merge step. Translating means adopting core's `PhoenixKitWeb.Gettext` (or adding a backend) for every string at once, not half of them.
+- Gettext: the module has its own backend, `PhoenixKitUserConnections.Gettext` (`priv/gettext`, domain `default`, locales `en et ru uk de fr`), and every UI string goes through it: `use Gettext, backend: PhoenixKitUserConnections.Gettext` in the module and both LiveViews, and `gettext/1` in the colocated templates. Log messages, developer exceptions and changeset messages (never shown: the LiveViews flash fixed texts) stay English.
+  - Runtime data core reads goes through the backend by name: the tab (`label: gettext_noop(...)` + `gettext_backend:`; core's `Tab.localized_label/1` translates it) and `permission_metadata/0` (`label: gettext_noop(...)` + `gettext_backend:`; core translates the label in the permissions matrix; the permission description and the module name/description on the Modules page are looked up in core's own catalogue (`PhoenixKitWeb.Gettext`), which has no entry for them, so they stay English as core shows them). `module_stats/0` labels are translated in the function because core looks them up in its own catalogue.
+  - A string next to a `<.time_ago>` ("Followed you", "Blocked", …) is a prefix the component's "5m ago" follows; translate it so the pair reads as a sentence. The tab "Blocked" and the "Blocked <time>" prefix are two entries (`pgettext/2` context `"blocked on a date"`), since the words differ in some languages.
+  - After adding or changing a string: `mix gettext.extract --merge`, translate every new entry in `et ru uk de fr` (`en` stays empty), clear any `#, fuzzy`. `mix precommit` runs `gettext.extract --check-up-to-date`; `test/phoenix_kit_user_connections/gettext_test.exs` fails on an empty or fuzzy msgstr, a missing entry, a wrong plural header or a changed `%{name}`; `web/translation_test.exs` fails on a HEEx text node, attribute literal, flash or page title outside a gettext call.
+  - Shared terms follow core's `priv/gettext` (Connections, Followers, Following, Pending, Accept, Reject, Remove, Cancel). Core is formal (`Sie`/`vous`/`вы`) in `de fr ru uk`, informal in `et`.
 - JS hooks: none; `js_sources/0` is not declared. `css_sources/0` returns `[:phoenix_kit_user_connections]` so core's Tailwind build scans this app's templates.
 - `enabled?/0` delegates to `Settings.get_boolean_setting("connections_enabled", false)`, which rescues to `false`; it adds no `catch :exit` of its own. `enable_system/0` and `disable_system/0` write the same key with `update_boolean_setting_with_module/3` so the setting is attributed to `module_key()`.
 - History logging: every mutation runs inside `repo().transaction/1` and appends a history row (`log_follow_history/3`, `log_connection_history/4`, `log_block_history/4`). A failed history insert logs a warning and does not roll the action back. Connection history carries the `actor_uuid` of who acted. No PII beyond user UUIDs and the optional block `reason`.
@@ -87,6 +91,7 @@ Repo-local aliases:
 lib/
   phoenix_kit_user_connections.ex          # PhoenixKit.Module callbacks + the whole public API
   phoenix_kit_user_connections/
+    gettext.ex                             # PhoenixKitUserConnections.Gettext backend
     migrations.ex                          # own migration chain (V1 adopts the six core-created tables)
     schemas/
       follow.ex  follow_history.ex
@@ -95,12 +100,17 @@ lib/
     web/
       connections.ex (+ .html.heex)        # admin LiveView: stats + enable toggle
       user_connections.ex (+ .html.heex)   # user LiveView "My Connections": followers / following / connections / requests / blocked
+priv/gettext/
+  default.pot                              # generated by `mix gettext.extract`
+  {en,et,ru,uk,de,fr}/LC_MESSAGES/default.po
 config/
   config.exs                               # imports test.exs in :test
   test.exs                                 # logger level; Test.Repo + `config :phoenix_kit, repo:`
 test/
   phoenix_kit_user_connections_test.exs    # behaviour callbacks
   core_pin_conformance_test.exs            # :phoenix_kit requirement shape guard
+  phoenix_kit_user_connections/gettext_test.exs        # backend lookups, tab/permission labels, po completeness and shape
+  phoenix_kit_user_connections/web/translation_test.exs  # pages rendered in et/ru/uk, no text left outside gettext
   schema_prefix_conformance_test.exs       # SchemaPrefix guard
   phoenix_kit_user_connections/migrations_test.exs  # the chain's SQL, pinned
   integration/migrations_build_alone_test.exs       # the chain builds the tables without core
@@ -168,7 +178,8 @@ UUIDv7 PKs; `use PhoenixKit.SchemaPrefix` on every table-backed schema
 ## Testing
 
 - Test DB `phoenix_kit_user_connections_test` (`createdb` once), used by the migration tests and the request-authorization test. `config/test.exs` configures `PhoenixKitUserConnections.Test.Repo` (`test/support/test_repo.ex`, sandboxed) and `config :phoenix_kit, repo:`; `test_helper.exs` builds the schema with core's `ensure_current/2`, replays `Migrations.up_statements/1` when the marker is behind, and excludes `:integration` when the database is unreachable.
-- Without a database, `mix test` still runs the behaviour test (`@phoenix_kit_module` attribute, callbacks, tab shape, `version/0` against `Mix.Project.config()[:version]`, `css_sources/0`), the core-pin guard (the `:phoenix_kit` requirement must admit every core 3.x from 3.10.0 and reject anything below it and 4.x; a committed `path:` dep fails it), the SchemaPrefix guard and the migration-SQL test.
+- `test/integration/module_stats_gettext_test.exs` needs the database for the counts behind the translated stat labels.
+- Without a database, `mix test` still runs the gettext and translation tests, the behaviour test (`@phoenix_kit_module` attribute, callbacks, tab shape, `version/0` against `Mix.Project.config()[:version]`, `css_sources/0`), the core-pin guard (the `:phoenix_kit` requirement must admit every core 3.x from 3.10.0 and reject anything below it and 4.x; a committed `path:` dep fails it), the SchemaPrefix guard and the migration-SQL test.
 - No `DataCase`, `LiveCase` or test Endpoint.
 - `test/integration/connection_request_authorization_test.exs` covers who may accept, reject and cancel a request (sandboxed inline, users inserted directly). The rest of the business logic (follow/block flows, auto-accept, block cleanup, history rows) and both LiveViews have no tests; verify them in a host.
 - PG env vars honoured: `PGUSER` (default `postgres`), `PGPASSWORD`, `PGHOST`, `PGDATABASE`, `PGPOOL`, `MIX_TEST_PARTITION`.

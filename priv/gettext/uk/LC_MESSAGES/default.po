@@ -1,0 +1,363 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100 != 11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10||n%100>=20) ? 1 : 2);\n"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:207
+#, elixir-autogen, elixir-format
+msgid "Accept"
+msgstr "Прийняти"
+
+#: lib/phoenix_kit_user_connections/web/connections.ex:31
+#, elixir-autogen, elixir-format
+msgid "Access denied"
+msgstr "Доступ заборонено"
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:32
+#, elixir-autogen, elixir-format
+msgid "Active blocks"
+msgstr "Активні блокування"
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:27
+#, elixir-autogen, elixir-format
+msgid "Awaiting response"
+msgstr "Очікують відповіді"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:32
+#, elixir-autogen, elixir-format
+msgid "Blocked"
+msgstr "Заблоковані"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:274
+#, elixir-autogen, elixir-format
+msgid "Blocked Users"
+msgstr "Заблоковані користувачі"
+
+#: lib/phoenix_kit_user_connections.ex:101
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:30
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:95
+#, elixir-autogen, elixir-format
+msgid "Blocks"
+msgstr "Блокування"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:258
+#, elixir-autogen, elixir-format
+msgid "Cancel"
+msgstr "Скасувати"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:150
+#, elixir-autogen, elixir-format
+msgid "Connected"
+msgstr "Підключено"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:93
+#, elixir-autogen, elixir-format
+msgid "Connection accepted!"
+msgstr "Підключення прийнято!"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:108
+#, elixir-autogen, elixir-format
+msgid "Connection rejected"
+msgstr "Запит на підключення відхилено"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:123
+#, elixir-autogen, elixir-format
+msgid "Connection removed"
+msgstr "Підключення прибрано"
+
+#: lib/phoenix_kit_user_connections.ex:100
+#: lib/phoenix_kit_user_connections.ex:135
+#: lib/phoenix_kit_user_connections.ex:147
+#: lib/phoenix_kit_user_connections/web/connections.ex:39
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:20
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:85
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:24
+#, elixir-autogen, elixir-format
+msgid "Connections"
+msgstr "Підключення"
+
+#: lib/phoenix_kit_user_connections/web/connections.ex:82
+#, elixir-autogen, elixir-format
+msgid "Connections disabled"
+msgstr "Підключення вимкнено"
+
+#: lib/phoenix_kit_user_connections/web/connections.ex:81
+#, elixir-autogen, elixir-format
+msgid "Connections enabled"
+msgstr "Підключення увімкнено"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:42
+#, elixir-autogen, elixir-format
+msgid "Connections module is disabled"
+msgstr "Модуль підключень вимкнено"
+
+#: lib/phoenix_kit_user_connections/web/connections.ex:25
+#, elixir-autogen, elixir-format
+msgid "Connections module is not enabled"
+msgstr "Модуль підключень не ввімкнено"
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:55
+#, elixir-autogen, elixir-format
+msgid "Enable Connections Module"
+msgstr "Увімкнути модуль підключень"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:98
+#, elixir-autogen, elixir-format
+msgid "Failed to accept request"
+msgstr "Не вдалося прийняти запит"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:143
+#, elixir-autogen, elixir-format
+msgid "Failed to cancel request"
+msgstr "Не вдалося скасувати запит"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:113
+#, elixir-autogen, elixir-format
+msgid "Failed to reject request"
+msgstr "Не вдалося відхилити запит"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:128
+#, elixir-autogen, elixir-format
+msgid "Failed to remove connection"
+msgstr "Не вдалося прибрати підключення"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:158
+#, elixir-autogen, elixir-format
+msgid "Failed to unblock user"
+msgstr "Не вдалося розблокувати користувача"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:83
+#, elixir-autogen, elixir-format
+msgid "Failed to unfollow"
+msgstr "Не вдалося відписатися"
+
+#: lib/phoenix_kit_user_connections/web/connections.ex:88
+#, elixir-autogen, elixir-format
+msgid "Failed to update setting"
+msgstr "Не вдалося оновити налаштування"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:64
+#, elixir-autogen, elixir-format
+msgid "Followed you"
+msgstr "Підписку на вас оформлено"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:22
+#, elixir-autogen, elixir-format
+msgid "Followers"
+msgstr "Підписники"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:23
+#, elixir-autogen, elixir-format
+msgid "Following"
+msgstr "Підписки"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:101
+#, elixir-autogen, elixir-format
+msgid "Following since"
+msgstr "Ви підписані"
+
+#: lib/phoenix_kit_user_connections.ex:99
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:15
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:75
+#, elixir-autogen, elixir-format
+msgid "Follows"
+msgstr "Підписки"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:175
+#, elixir-autogen, elixir-format
+msgid "Incoming Requests"
+msgstr "Вхідні запити"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:32
+#, elixir-autogen, elixir-format
+msgid "Manage your followers, following, and connections"
+msgstr "Керуйте підписниками, підписками та підключеннями"
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:42
+#, elixir-autogen, elixir-format
+msgid "Module Configuration"
+msgstr "Налаштування модуля"
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:22
+#, elixir-autogen, elixir-format
+msgid "Mutual connections"
+msgstr "Взаємні підключення"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:31
+#, elixir-autogen, elixir-format
+msgid "My Connections"
+msgstr "Мої підключення"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:279
+#, elixir-autogen, elixir-format
+msgid "No blocked users"
+msgstr "Немає заблокованих користувачів"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:130
+#, elixir-autogen, elixir-format
+msgid "No connections yet"
+msgstr "Підключень поки немає"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:49
+#, elixir-autogen, elixir-format
+msgid "No followers yet"
+msgstr "Підписників поки немає"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:232
+#, elixir-autogen, elixir-format
+msgid "No pending outgoing requests"
+msgstr "Немає вихідних запитів в очікуванні"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:180
+#, elixir-autogen, elixir-format
+msgid "No pending requests"
+msgstr "Немає запитів в очікуванні"
+
+#: lib/phoenix_kit_user_connections/web/connections.ex:57
+#, elixir-autogen, elixir-format
+msgid "Not authorized"
+msgstr "Немає прав"
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:17
+#, elixir-autogen, elixir-format
+msgid "One-way follows"
+msgstr "Односторонні підписки"
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:78
+#, elixir-autogen, elixir-format
+msgid "One-way relationships where User A follows User B without requiring consent."
+msgstr "Односторонні стосунки: користувач А підписується на користувача Б без його згоди."
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:25
+#, elixir-autogen, elixir-format
+msgid "Pending"
+msgstr "Очікує"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:81
+#, elixir-autogen, elixir-format
+msgid "People You Follow"
+msgstr "Люди, на яких ви підписані"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:43
+#, elixir-autogen, elixir-format
+msgid "Please log in"
+msgstr "Увійдіть у систему"
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:98
+#, elixir-autogen, elixir-format
+msgid "Prevents all interaction between users. Blocking removes any existing follows and connections between the users."
+msgstr "Забороняє будь-яку взаємодію між користувачами. Блокування видаляє всі наявні підписки та підключення між ними."
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:297
+#, elixir-autogen, elixir-format
+msgid "Reason"
+msgstr "Причина"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:214
+#, elixir-autogen, elixir-format
+msgid "Reject"
+msgstr "Відхилити"
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:68
+#, elixir-autogen, elixir-format
+msgid "Relationship Types"
+msgstr "Типи стосунків"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:159
+#, elixir-autogen, elixir-format
+msgid "Remove"
+msgstr "Прибрати"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:138
+#, elixir-autogen, elixir-format
+msgid "Request cancelled"
+msgstr "Запит скасовано"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:197
+#, elixir-autogen, elixir-format
+msgid "Requested"
+msgstr "Запит надіслано"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:27
+#, elixir-autogen, elixir-format
+msgid "Requests"
+msgstr "Запити"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:249
+#, elixir-autogen, elixir-format
+msgid "Sent"
+msgstr "Надіслано"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:227
+#, elixir-autogen, elixir-format
+msgid "Sent Requests"
+msgstr "Надіслані запити"
+
+#: lib/phoenix_kit_user_connections/web/connections.ex:40
+#, elixir-autogen, elixir-format
+msgid "Social relationships overview and management"
+msgstr "Огляд і керування соціальними стосунками"
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:8
+#, elixir-autogen, elixir-format
+msgid "Statistics"
+msgstr "Статистика"
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:88
+#, elixir-autogen, elixir-format
+msgid "Two-way mutual relationships that require acceptance from both parties."
+msgstr "Двосторонні взаємні стосунки, які потребують згоди обох сторін."
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:306
+#, elixir-autogen, elixir-format
+msgid "Unblock"
+msgstr "Розблокувати"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:110
+#, elixir-autogen, elixir-format
+msgid "Unfollow"
+msgstr "Відписатися"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:78
+#, elixir-autogen, elixir-format
+msgid "Unfollowed successfully"
+msgstr "Ви відписалися"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:153
+#, elixir-autogen, elixir-format
+msgid "User unblocked"
+msgstr "Користувача розблоковано"
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:57
+#, elixir-autogen, elixir-format
+msgid "When disabled, the connections interface will not be accessible"
+msgstr "Якщо модуль вимкнено, інтерфейс підключень буде недоступний"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:86
+#, elixir-autogen, elixir-format
+msgid "You're not following anyone yet"
+msgstr "Ви поки ні на кого не підписані"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:125
+#, elixir-autogen, elixir-format
+msgid "Your Connections"
+msgstr "Ваші підключення"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:44
+#, elixir-autogen, elixir-format
+msgid "Your Followers"
+msgstr "Ваші підписники"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:294
+#, elixir-autogen, elixir-format
+msgctxt "blocked on a date"
+msgid "Blocked"
+msgstr "Заблоковано"
