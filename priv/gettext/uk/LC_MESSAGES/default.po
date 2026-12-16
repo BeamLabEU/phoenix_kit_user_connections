@@ -213,7 +213,7 @@ msgstr "Підписників поки немає"
 #: lib/phoenix_kit_user_connections/web/user_connections.html.heex:232
 #, elixir-autogen, elixir-format
 msgid "No pending outgoing requests"
-msgstr "Немає вихідних запитів, що очікують розгляду"
+msgstr "Немає вихідних запитів, що очікують відповіді"
 
 #: lib/phoenix_kit_user_connections/web/user_connections.html.heex:180
 #, elixir-autogen, elixir-format

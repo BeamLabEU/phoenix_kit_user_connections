@@ -123,6 +123,9 @@ defmodule PhoenixKitUserConnections.Web.TranslationTest do
       assert [{{:attr, "aria-label"}, "Close"}] = heex(~s|<.x aria-label="Close" />|)
       assert [{{:attr, "placeholder"}, "Search"}] = heex(~s|<input placeholder="Search" />|)
       assert [{{:attr, "alt"}, "Logo of the site"}] = heex(~s|<img alt="Logo of the site" />|)
+      assert [{{:attr, "description"}, "About it"}] = heex(~s|<.card description="About it" />|)
+      assert [{{:attr, "subtitle"}, "More"}] = heex(~s|<.header subtitle={"More"} />|)
+      assert [{{:attr, "tooltip"}, "Hint here"}] = heex(~s|<.badge tooltip="Hint here" />|)
     end
 
     test "flags a tab label literal" do

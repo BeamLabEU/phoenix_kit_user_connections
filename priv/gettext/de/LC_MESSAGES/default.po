@@ -213,12 +213,12 @@ msgstr "Noch keine Follower"
 #: lib/phoenix_kit_user_connections/web/user_connections.html.heex:232
 #, elixir-autogen, elixir-format
 msgid "No pending outgoing requests"
-msgstr "Keine offenen gesendeten Anfragen"
+msgstr "Keine ausstehenden gesendeten Anfragen"
 
 #: lib/phoenix_kit_user_connections/web/user_connections.html.heex:180
 #, elixir-autogen, elixir-format
 msgid "No pending requests"
-msgstr "Keine offenen Anfragen"
+msgstr "Keine ausstehenden Anfragen"
 
 #: lib/phoenix_kit_user_connections/web/connections.ex:57
 #, elixir-autogen, elixir-format

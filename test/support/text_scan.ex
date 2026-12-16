@@ -8,7 +8,7 @@ defmodule PhoenixKitUserConnections.Test.TextScan do
   literals outside a gettext call, so `{"Save"}` and
   `{if @x, do: "A", else: "B"}` are caught); and the attributes that carry
   prose (`title`, `aria-label`, `placeholder`, `alt`, `label`,
-  `phx-disable-with`, `data-confirm`, `confirm`) whether written `="Text"` or
+  `description`, `subtitle`, `tooltip`, `phx-disable-with`, `data-confirm`, `confirm`) whether written `="Text"` or
   `={...}`, plus `label: "Text"` entries in a tab list.
 
   Elixir: the text argument of `put_flash/3` (a literal, an `if`/`case` with
@@ -18,7 +18,7 @@ defmodule PhoenixKitUserConnections.Test.TextScan do
   """
 
   @gettext ~r/\b(?:gettext|dgettext|pgettext|dpgettext|ngettext|dngettext|npgettext|dnpgettext)(?:_noop)?\(/
-  @attrs ~w(title aria-label placeholder alt label phx-disable-with data-confirm confirm)
+  @attrs ~w(title aria-label placeholder alt label description subtitle tooltip phx-disable-with data-confirm confirm)
   @letters ~r/\p{L}/u
 
   @doc "Offending text and literals of a HEEx source, as `{kind, text}` tuples."

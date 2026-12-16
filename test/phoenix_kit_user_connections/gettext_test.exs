@@ -1,10 +1,12 @@
 defmodule PhoenixKitUserConnections.GettextTest do
   @moduledoc """
-  The module's own Gettext backend: the admin tab, the permission label and the
-  stat labels resolve through it, and the catalogues are complete and
-  well-formed in every shipped locale.
+  The module's own Gettext backend: the admin tab label, the stat labels and
+  the permission description resolve through it (the permission label is plain,
+  for core's catalogue), and the catalogues are complete and well-formed in
+  every shipped locale.
 
-  After adding or changing a string: `mix gettext.extract --merge`, translate
+  After adding or changing a string: `mix gettext.extract --merge
+  --on-obsolete delete`, translate
   the new entries in every locale but `en`, and clear any `#, fuzzy` the merge
   left (Gettext ignores a fuzzy entry, so it would show English).
   """
