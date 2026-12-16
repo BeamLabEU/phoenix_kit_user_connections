@@ -56,58 +56,57 @@ msgstr "Tühista"
 #: lib/phoenix_kit_user_connections/web/user_connections.html.heex:150
 #, elixir-autogen, elixir-format
 msgid "Connected"
-msgstr "Ühendatud"
+msgstr "Seotud"
 
 #: lib/phoenix_kit_user_connections/web/user_connections.ex:93
 #, elixir-autogen, elixir-format
 msgid "Connection accepted!"
-msgstr "Ühendus on vastu võetud!"
+msgstr "Seos on vastu võetud!"
 
 #: lib/phoenix_kit_user_connections/web/user_connections.ex:108
 #, elixir-autogen, elixir-format
 msgid "Connection rejected"
-msgstr "Ühendus lükati tagasi"
+msgstr "Seos lükati tagasi"
 
 #: lib/phoenix_kit_user_connections/web/user_connections.ex:123
 #, elixir-autogen, elixir-format
 msgid "Connection removed"
-msgstr "Ühendus eemaldati"
+msgstr "Seos eemaldati"
 
 #: lib/phoenix_kit_user_connections.ex:100
-#: lib/phoenix_kit_user_connections.ex:135
-#: lib/phoenix_kit_user_connections.ex:147
+#: lib/phoenix_kit_user_connections.ex:151
 #: lib/phoenix_kit_user_connections/web/connections.ex:39
 #: lib/phoenix_kit_user_connections/web/connections.html.heex:20
 #: lib/phoenix_kit_user_connections/web/connections.html.heex:85
 #: lib/phoenix_kit_user_connections/web/user_connections.html.heex:24
 #, elixir-autogen, elixir-format
 msgid "Connections"
-msgstr "Ühendused"
+msgstr "Seosed"
 
 #: lib/phoenix_kit_user_connections/web/connections.ex:82
 #, elixir-autogen, elixir-format
 msgid "Connections disabled"
-msgstr "Ühendused keelatud"
+msgstr "Seosed keelatud"
 
 #: lib/phoenix_kit_user_connections/web/connections.ex:81
 #, elixir-autogen, elixir-format
 msgid "Connections enabled"
-msgstr "Ühendused lubatud"
+msgstr "Seosed lubatud"
 
 #: lib/phoenix_kit_user_connections/web/user_connections.ex:42
 #, elixir-autogen, elixir-format
 msgid "Connections module is disabled"
-msgstr "Ühenduste moodul on keelatud"
+msgstr "Seoste moodul on keelatud"
 
 #: lib/phoenix_kit_user_connections/web/connections.ex:25
 #, elixir-autogen, elixir-format
 msgid "Connections module is not enabled"
-msgstr "Ühenduste moodul pole lubatud"
+msgstr "Seoste moodul pole lubatud"
 
 #: lib/phoenix_kit_user_connections/web/connections.html.heex:55
 #, elixir-autogen, elixir-format
 msgid "Enable Connections Module"
-msgstr "Luba ühenduste moodul"
+msgstr "Luba seoste moodul"
 
 #: lib/phoenix_kit_user_connections/web/user_connections.ex:98
 #, elixir-autogen, elixir-format
@@ -127,7 +126,7 @@ msgstr "Taotluse tagasilükkamine ebaõnnestus"
 #: lib/phoenix_kit_user_connections/web/user_connections.ex:128
 #, elixir-autogen, elixir-format
 msgid "Failed to remove connection"
-msgstr "Ühenduse eemaldamine ebaõnnestus"
+msgstr "Seose eemaldamine ebaõnnestus"
 
 #: lib/phoenix_kit_user_connections/web/user_connections.ex:158
 #, elixir-autogen, elixir-format
@@ -179,7 +178,7 @@ msgstr "Saabunud taotlused"
 #: lib/phoenix_kit_user_connections/web/user_connections.ex:32
 #, elixir-autogen, elixir-format
 msgid "Manage your followers, following, and connections"
-msgstr "Halda oma jälgijaid, jälgitavaid ja ühendusi"
+msgstr "Halda oma jälgijaid, jälgitavaid ja seoseid"
 
 #: lib/phoenix_kit_user_connections/web/connections.html.heex:42
 #, elixir-autogen, elixir-format
@@ -189,12 +188,12 @@ msgstr "Mooduli seadistus"
 #: lib/phoenix_kit_user_connections/web/connections.html.heex:22
 #, elixir-autogen, elixir-format
 msgid "Mutual connections"
-msgstr "Vastastikused ühendused"
+msgstr "Vastastikused seosed"
 
 #: lib/phoenix_kit_user_connections/web/user_connections.ex:31
 #, elixir-autogen, elixir-format
 msgid "My Connections"
-msgstr "Minu ühendused"
+msgstr "Minu seosed"
 
 #: lib/phoenix_kit_user_connections/web/user_connections.html.heex:279
 #, elixir-autogen, elixir-format
@@ -204,7 +203,7 @@ msgstr "Blokeeritud kasutajaid pole"
 #: lib/phoenix_kit_user_connections/web/user_connections.html.heex:130
 #, elixir-autogen, elixir-format
 msgid "No connections yet"
-msgstr "Ühendusi veel pole"
+msgstr "Seoseid veel pole"
 
 #: lib/phoenix_kit_user_connections/web/user_connections.html.heex:49
 #, elixir-autogen, elixir-format
@@ -254,12 +253,7 @@ msgstr "Palun logi sisse"
 #: lib/phoenix_kit_user_connections/web/connections.html.heex:98
 #, elixir-autogen, elixir-format
 msgid "Prevents all interaction between users. Blocking removes any existing follows and connections between the users."
-msgstr "Takistab igasuguse suhtluse kasutajate vahel. Blokeerimine eemaldab kasutajate vahelised olemasolevad jälgimised ja ühendused."
-
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:297
-#, elixir-autogen, elixir-format
-msgid "Reason"
-msgstr "Põhjus"
+msgstr "Takistab igasugust suhtlust kasutajate vahel. Blokeerimine eemaldab kasutajate vahelised olemasolevad jälgimised ja seosed."
 
 #: lib/phoenix_kit_user_connections/web/user_connections.html.heex:214
 #, elixir-autogen, elixir-format
@@ -339,7 +333,7 @@ msgstr "Kasutaja blokeering eemaldati"
 #: lib/phoenix_kit_user_connections/web/connections.html.heex:57
 #, elixir-autogen, elixir-format
 msgid "When disabled, the connections interface will not be accessible"
-msgstr "Keelatuna pole ühenduste liides kättesaadav"
+msgstr "Kui moodul on keelatud, pole seoste liides kättesaadav"
 
 #: lib/phoenix_kit_user_connections/web/user_connections.html.heex:86
 #, elixir-autogen, elixir-format
@@ -349,7 +343,7 @@ msgstr "Sa ei jälgi veel kedagi"
 #: lib/phoenix_kit_user_connections/web/user_connections.html.heex:125
 #, elixir-autogen, elixir-format
 msgid "Your Connections"
-msgstr "Sinu ühendused"
+msgstr "Sinu seosed"
 
 #: lib/phoenix_kit_user_connections/web/user_connections.html.heex:44
 #, elixir-autogen, elixir-format
@@ -361,3 +355,13 @@ msgstr "Sinu jälgijad"
 msgctxt "blocked on a date"
 msgid "Blocked"
 msgstr "Blokeeritud"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:297
+#, elixir-autogen, elixir-format
+msgid "Reason: %{reason}"
+msgstr "Põhjus: %{reason}"
+
+#: lib/phoenix_kit_user_connections.ex:142
+#, elixir-autogen, elixir-format
+msgid "Social relationships with follows, mutual connections, and blocking"
+msgstr "Sotsiaalsed suhted: jälgimised, vastastikused seosed ja blokeerimine"

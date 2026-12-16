@@ -129,13 +129,17 @@ defmodule PhoenixKitUserConnections do
   def permission_metadata do
     %{
       key: "connections",
-      # Core shows the label through this backend in the permissions matrix.
-      # It does not translate the description (it reads it as plain text), so
-      # that stays English.
-      label: gettext_noop("Connections"),
+      # Plain on purpose: with no `gettext_backend` core translates the label
+      # from its own catalogue, which covers more locales than this module's
+      # six and already has "Connections". Naming this backend would show
+      # English in the locales only core ships.
+      label: "Connections",
       icon: "hero-link",
-      description: "Social relationships with follows, mutual connections, and blocking",
-      gettext_backend: PhoenixKitUserConnections.Gettext
+      # Translated here: the Modules page card reads it through core's
+      # catalogue, which has no entry for this wording, so an already
+      # translated string passes through unchanged. Called per render, so it
+      # follows the reader's locale.
+      description: gettext("Social relationships with follows, mutual connections, and blocking")
     }
   end
 

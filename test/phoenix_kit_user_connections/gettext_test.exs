@@ -36,6 +36,11 @@ defmodule PhoenixKitUserConnections.GettextTest do
                Gettext.dgettext(Backend, "default", "Follows")
              end) == "Jälgimised"
 
+      # `%{...}` interpolation goes through the same lookup.
+      assert Gettext.with_locale(Backend, "fr", fn ->
+               Gettext.dgettext(Backend, "default", "Reason: %{reason}", reason: "x")
+             end) == "Motif : x"
+
       # A locale the backend has no catalogue for answers the msgid.
       assert Gettext.with_locale(Backend, "xx", fn ->
                Gettext.dgettext(Backend, "default", "Follows")
@@ -63,9 +68,9 @@ defmodule PhoenixKitUserConnections.GettextTest do
 
       for {locale, expected} <- [
             {"en", "Connections"},
-            {"et", "Ühendused"},
+            {"et", "Seosed"},
             {"ru", "Связи"},
-            {"uk", "Підключення"},
+            {"uk", "Зв'язки"},
             {"de", "Verbindungen"},
             {"fr", "Connexions"}
           ] do
@@ -74,13 +79,21 @@ defmodule PhoenixKitUserConnections.GettextTest do
       end
     end
 
-    test "the permission label names the backend and resolves through it" do
+    test "the permission label is plain, so core's wider catalogue translates it" do
       meta = PhoenixKitUserConnections.permission_metadata()
-      assert meta.gettext_backend == Backend
+      assert meta.label == "Connections"
+      refute Map.has_key?(meta, :gettext_backend)
+    end
 
-      assert Gettext.with_locale(Backend, "ru", fn ->
-               Gettext.dgettext(meta.gettext_backend, "default", meta.label)
-             end) == "Связи"
+    test "the permission description follows the locale" do
+      for {locale, expected} <- [
+            {"en", "Social relationships with follows, mutual connections, and blocking"},
+            {"et", "Sotsiaalsed suhted: jälgimised, vastastikused seosed ja blokeerimine"},
+            {"ru", "Социальные отношения: подписки, взаимные связи и блокировки"}
+          ] do
+        Gettext.put_locale(Backend, locale)
+        assert PhoenixKitUserConnections.permission_metadata().description == expected
+      end
     end
   end
 

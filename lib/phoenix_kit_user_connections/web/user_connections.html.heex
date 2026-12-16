@@ -19,17 +19,17 @@
       active_tab={@tab}
       class="flex-nowrap w-max max-w-full mx-auto"
       tabs={[
-        %{id: "followers", label: gettext("Followers"), patch: Routes.path("/profile/connections?tab=followers"), badge: @followers_count},
-        %{id: "following", label: gettext("Following"), patch: Routes.path("/profile/connections?tab=following"), badge: @following_count},
-        %{id: "connections", label: gettext("Connections"), patch: Routes.path("/profile/connections?tab=connections"), badge: @connections_count},
+        %{id: "followers", label: gettext("Followers"), patch: PhoenixKit.Utils.Routes.path("/profile/connections?tab=followers"), badge: @followers_count},
+        %{id: "following", label: gettext("Following"), patch: PhoenixKit.Utils.Routes.path("/profile/connections?tab=following"), badge: @following_count},
+        %{id: "connections", label: gettext("Connections"), patch: PhoenixKit.Utils.Routes.path("/profile/connections?tab=connections"), badge: @connections_count},
         %{
           id: "requests",
           label: gettext("Requests"),
-          patch: Routes.path("/profile/connections?tab=requests"),
+          patch: PhoenixKit.Utils.Routes.path("/profile/connections?tab=requests"),
           badge: if(@pending_count > 0, do: @pending_count),
           badge_class: "badge-warning"
         },
-        %{id: "blocked", label: gettext("Blocked"), patch: Routes.path("/profile/connections?tab=blocked"), badge: @blocked_count}
+        %{id: "blocked", label: gettext("Blocked"), patch: PhoenixKit.Utils.Routes.path("/profile/connections?tab=blocked"), badge: @blocked_count}
       ]}
     />
   </div>
@@ -294,7 +294,7 @@
                         {pgettext("blocked on a date", "Blocked")} <.time_ago datetime={block.inserted_at} />
                       </p>
                       <%= if block.reason do %>
-                        <p class="text-xs text-base-content/40">{gettext("Reason")}: {block.reason}</p>
+                        <p class="text-xs text-base-content/40">{gettext("Reason: %{reason}", reason: block.reason)}</p>
                       <% end %>
                     </div>
                   </div>

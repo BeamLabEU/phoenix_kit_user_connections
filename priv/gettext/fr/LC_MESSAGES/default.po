@@ -61,12 +61,12 @@ msgstr "Connectés"
 #: lib/phoenix_kit_user_connections/web/user_connections.ex:93
 #, elixir-autogen, elixir-format
 msgid "Connection accepted!"
-msgstr "Connexion acceptée !"
+msgstr "Demande acceptée !"
 
 #: lib/phoenix_kit_user_connections/web/user_connections.ex:108
 #, elixir-autogen, elixir-format
 msgid "Connection rejected"
-msgstr "Connexion refusée"
+msgstr "Demande refusée"
 
 #: lib/phoenix_kit_user_connections/web/user_connections.ex:123
 #, elixir-autogen, elixir-format
@@ -74,8 +74,7 @@ msgid "Connection removed"
 msgstr "Connexion supprimée"
 
 #: lib/phoenix_kit_user_connections.ex:100
-#: lib/phoenix_kit_user_connections.ex:135
-#: lib/phoenix_kit_user_connections.ex:147
+#: lib/phoenix_kit_user_connections.ex:151
 #: lib/phoenix_kit_user_connections/web/connections.ex:39
 #: lib/phoenix_kit_user_connections/web/connections.html.heex:20
 #: lib/phoenix_kit_user_connections/web/connections.html.heex:85
@@ -256,11 +255,6 @@ msgstr "Veuillez vous connecter"
 msgid "Prevents all interaction between users. Blocking removes any existing follows and connections between the users."
 msgstr "Empêche toute interaction entre les utilisateurs. Le blocage supprime les abonnements et connexions existants entre eux."
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:297
-#, elixir-autogen, elixir-format
-msgid "Reason"
-msgstr "Motif"
-
 #: lib/phoenix_kit_user_connections/web/user_connections.html.heex:214
 #, elixir-autogen, elixir-format
 msgid "Reject"
@@ -361,3 +355,13 @@ msgstr "Vos abonnés"
 msgctxt "blocked on a date"
 msgid "Blocked"
 msgstr "Bloqué"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:297
+#, elixir-autogen, elixir-format
+msgid "Reason: %{reason}"
+msgstr "Motif : %{reason}"
+
+#: lib/phoenix_kit_user_connections.ex:142
+#, elixir-autogen, elixir-format
+msgid "Social relationships with follows, mutual connections, and blocking"
+msgstr "Relations sociales : abonnements, connexions mutuelles et blocages"

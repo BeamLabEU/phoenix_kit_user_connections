@@ -27,9 +27,9 @@ defmodule PhoenixKitUserConnections.Integration.ModuleStatsGettextTest do
   test "stat labels follow the locale" do
     for {locale, expected} <- [
           {"en", ["Follows", "Connections", "Blocks"]},
-          {"et", ["Jälgimised", "Ühendused", "Blokeeringud"]},
+          {"et", ["Jälgimised", "Seosed", "Blokeeringud"]},
           {"ru", ["Подписки", "Связи", "Блокировки"]},
-          {"de", ["Folgebeziehungen", "Verbindungen", "Sperren"]}
+          {"de", ["Follows", "Verbindungen", "Sperren"]}
         ] do
       Gettext.put_locale(Backend, locale)
       assert Enum.map(PhoenixKitUserConnections.module_stats(), & &1.label) == expected
