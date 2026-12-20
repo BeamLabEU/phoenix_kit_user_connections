@@ -99,6 +99,31 @@ defmodule PhoenixKitUserConnections.GettextTest do
     end
   end
 
+  describe "the locale core sets" do
+    # Core's on_mount sets a backend locale for `PhoenixKitWeb.Gettext` only;
+    # every other backend reads the process-global locale, which core sets to
+    # the base language (`Gettext.put_locale/1`). The tests above set this
+    # backend's own locale, a path production never takes, so this one runs
+    # in a fresh process with nothing but the global locale.
+    test "the backend follows the global locale with no backend locale set" do
+      [tab] = PhoenixKitUserConnections.admin_tabs()
+
+      result =
+        fn ->
+          Gettext.put_locale("ru")
+
+          {Tab.localized_label(tab), PhoenixKitUserConnections.permission_metadata().description,
+           Gettext.dgettext(Backend, "default", "Connections module is disabled")}
+        end
+        |> Task.async()
+        |> Task.await()
+
+      assert result ==
+               {"Связи", "Социальные отношения: подписки, взаимные связи и блокировки",
+                "Модуль связей отключён"}
+    end
+  end
+
   describe "catalogues" do
     test "the template is not empty" do
       assert length(messages(@pot)) > 40

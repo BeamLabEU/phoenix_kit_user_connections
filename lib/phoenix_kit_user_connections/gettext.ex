@@ -12,7 +12,9 @@ defmodule PhoenixKitUserConnections.Gettext do
 
   The catalogues live in `priv/gettext/<locale>/LC_MESSAGES/default.po`
   (`en`, `et`, `ru`, `uk`, `de`, `fr`). After adding or changing a string run
-  `mix gettext.extract --merge` and translate the new entries in every locale.
+  `mix gettext.extract --merge --on-obsolete delete` (a plain `--merge` keeps a
+  removed string as a `#~` entry, which the gettext test refuses) and translate
+  the new entries in every locale but `en`.
   """
 
   use Gettext.Backend, otp_app: :phoenix_kit_user_connections
