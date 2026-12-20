@@ -31,7 +31,7 @@ defmodule PhoenixKitUserConnections.MixProject do
 
   def application do
     [
-      extra_applications: [:logger, :phoenix_kit]
+      extra_applications: [:logger, :gettext, :phoenix_kit]
     ]
   end
 
@@ -44,6 +44,9 @@ defmodule PhoenixKitUserConnections.MixProject do
       "quality.ci": ["format --check-formatted", "credo --strict", "dialyzer"],
       precommit: [
         "compile --force --warnings-as-errors",
+        # Extraction forces a second compile; a fresh VM keeps the first
+        # compile's protocol consolidation out of it.
+        "cmd mix gettext.extract --check-up-to-date",
         "deps.unlock --check-unused",
         # Scan for retired Hex deps. Run via `cmd` so Hex bootstraps in a fresh
         # process — the hex.* archive tasks aren't resolvable via Mix.Task.run
@@ -65,6 +68,9 @@ defmodule PhoenixKitUserConnections.MixProject do
       # LiveView is needed for the admin pages.
       {:phoenix_live_view, "~> 1.1"},
 
+      # The module's own gettext backend (PhoenixKitUserConnections.Gettext).
+      {:gettext, "~> 1.0"},
+
       # Optional: add ex_doc for generating documentation
       {:ex_doc, "~> 0.34", only: :dev, runtime: false},
 
@@ -78,7 +84,9 @@ defmodule PhoenixKitUserConnections.MixProject do
     [
       licenses: ["MIT"],
       links: %{"GitHub" => @source_url},
-      files: ~w(lib .formatter.exs mix.exs README.md CHANGELOG.md LICENSE)
+      # `priv` carries the gettext catalogues: without it a Hex consumer sees
+      # the English msgid for every string.
+      files: ~w(lib priv .formatter.exs mix.exs README.md CHANGELOG.md LICENSE)
     ]
   end
 

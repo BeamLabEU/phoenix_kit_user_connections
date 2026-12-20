@@ -1,0 +1,367 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:207
+#, elixir-autogen, elixir-format
+msgid "Accept"
+msgstr "Accepter"
+
+#: lib/phoenix_kit_user_connections/web/connections.ex:31
+#, elixir-autogen, elixir-format
+msgid "Access denied"
+msgstr "Accès refusé"
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:32
+#, elixir-autogen, elixir-format
+msgid "Active blocks"
+msgstr "Blocages actifs"
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:27
+#, elixir-autogen, elixir-format
+msgid "Awaiting response"
+msgstr "En attente de réponse"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:32
+#, elixir-autogen, elixir-format
+msgid "Blocked"
+msgstr "Bloqués"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:274
+#, elixir-autogen, elixir-format
+msgid "Blocked Users"
+msgstr "Utilisateurs bloqués"
+
+#: lib/phoenix_kit_user_connections.ex:101
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:30
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:95
+#, elixir-autogen, elixir-format
+msgid "Blocks"
+msgstr "Blocages"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:258
+#, elixir-autogen, elixir-format
+msgid "Cancel"
+msgstr "Annuler"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:150
+#, elixir-autogen, elixir-format
+msgid "Connected"
+msgstr "Connectés"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:93
+#, elixir-autogen, elixir-format
+msgid "Connection accepted!"
+msgstr "Demande acceptée !"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:108
+#, elixir-autogen, elixir-format
+msgid "Connection rejected"
+msgstr "Demande refusée"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:123
+#, elixir-autogen, elixir-format
+msgid "Connection removed"
+msgstr "Connexion supprimée"
+
+#: lib/phoenix_kit_user_connections.ex:100
+#: lib/phoenix_kit_user_connections.ex:151
+#: lib/phoenix_kit_user_connections/web/connections.ex:39
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:20
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:85
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:24
+#, elixir-autogen, elixir-format
+msgid "Connections"
+msgstr "Connexions"
+
+#: lib/phoenix_kit_user_connections/web/connections.ex:82
+#, elixir-autogen, elixir-format
+msgid "Connections disabled"
+msgstr "Connexions désactivées"
+
+#: lib/phoenix_kit_user_connections/web/connections.ex:81
+#, elixir-autogen, elixir-format
+msgid "Connections enabled"
+msgstr "Connexions activées"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:42
+#, elixir-autogen, elixir-format
+msgid "Connections module is disabled"
+msgstr "Le module Connexions est désactivé"
+
+#: lib/phoenix_kit_user_connections/web/connections.ex:25
+#, elixir-autogen, elixir-format
+msgid "Connections module is not enabled"
+msgstr "Le module Connexions n'est pas activé"
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:55
+#, elixir-autogen, elixir-format
+msgid "Enable Connections Module"
+msgstr "Activer le module Connexions"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:98
+#, elixir-autogen, elixir-format
+msgid "Failed to accept request"
+msgstr "Impossible d'accepter la demande"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:143
+#, elixir-autogen, elixir-format
+msgid "Failed to cancel request"
+msgstr "Impossible d'annuler la demande"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:113
+#, elixir-autogen, elixir-format
+msgid "Failed to reject request"
+msgstr "Impossible de refuser la demande"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:128
+#, elixir-autogen, elixir-format
+msgid "Failed to remove connection"
+msgstr "Impossible de supprimer la connexion"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:158
+#, elixir-autogen, elixir-format
+msgid "Failed to unblock user"
+msgstr "Impossible de débloquer l'utilisateur"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:83
+#, elixir-autogen, elixir-format
+msgid "Failed to unfollow"
+msgstr "Impossible de se désabonner"
+
+#: lib/phoenix_kit_user_connections/web/connections.ex:88
+#, elixir-autogen, elixir-format
+msgid "Failed to update setting"
+msgstr "Impossible de mettre à jour le paramètre"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:64
+#, elixir-autogen, elixir-format
+msgid "Followed you"
+msgstr "S'est abonné(e) à vous"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:22
+#, elixir-autogen, elixir-format
+msgid "Followers"
+msgstr "Abonnés"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:23
+#, elixir-autogen, elixir-format
+msgid "Following"
+msgstr "Abonnements"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:101
+#, elixir-autogen, elixir-format
+msgid "Following since"
+msgstr "Abonné"
+
+#: lib/phoenix_kit_user_connections.ex:99
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:15
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:75
+#, elixir-autogen, elixir-format
+msgid "Follows"
+msgstr "Abonnements"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:175
+#, elixir-autogen, elixir-format
+msgid "Incoming Requests"
+msgstr "Demandes reçues"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:32
+#, elixir-autogen, elixir-format
+msgid "Manage your followers, following, and connections"
+msgstr "Gérez vos abonnés, vos abonnements et vos connexions"
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:42
+#, elixir-autogen, elixir-format
+msgid "Module Configuration"
+msgstr "Configuration du module"
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:22
+#, elixir-autogen, elixir-format
+msgid "Mutual connections"
+msgstr "Connexions mutuelles"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:31
+#, elixir-autogen, elixir-format
+msgid "My Connections"
+msgstr "Mes connexions"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:279
+#, elixir-autogen, elixir-format
+msgid "No blocked users"
+msgstr "Aucun utilisateur bloqué"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:130
+#, elixir-autogen, elixir-format
+msgid "No connections yet"
+msgstr "Aucune connexion pour le moment"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:49
+#, elixir-autogen, elixir-format
+msgid "No followers yet"
+msgstr "Aucun abonné pour le moment"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:232
+#, elixir-autogen, elixir-format
+msgid "No pending outgoing requests"
+msgstr "Aucune demande envoyée en attente"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:180
+#, elixir-autogen, elixir-format
+msgid "No pending requests"
+msgstr "Aucune demande en attente"
+
+#: lib/phoenix_kit_user_connections/web/connections.ex:57
+#, elixir-autogen, elixir-format
+msgid "Not authorized"
+msgstr "Non autorisé"
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:17
+#, elixir-autogen, elixir-format
+msgid "One-way follows"
+msgstr "Abonnements à sens unique"
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:78
+#, elixir-autogen, elixir-format
+msgid "One-way relationships where User A follows User B without requiring consent."
+msgstr "Relations à sens unique : l'utilisateur A suit l'utilisateur B sans son consentement."
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:25
+#, elixir-autogen, elixir-format
+msgid "Pending"
+msgstr "En attente"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:81
+#, elixir-autogen, elixir-format
+msgid "People You Follow"
+msgstr "Personnes que vous suivez"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:43
+#, elixir-autogen, elixir-format
+msgid "Please log in"
+msgstr "Veuillez vous connecter"
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:98
+#, elixir-autogen, elixir-format
+msgid "Prevents all interaction between users. Blocking removes any existing follows and connections between the users."
+msgstr "Empêche toute interaction entre les utilisateurs. Le blocage supprime les abonnements et connexions existants entre eux."
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:214
+#, elixir-autogen, elixir-format
+msgid "Reject"
+msgstr "Refuser"
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:68
+#, elixir-autogen, elixir-format
+msgid "Relationship Types"
+msgstr "Types de relations"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:159
+#, elixir-autogen, elixir-format
+msgid "Remove"
+msgstr "Supprimer"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:138
+#, elixir-autogen, elixir-format
+msgid "Request cancelled"
+msgstr "Demande annulée"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:197
+#, elixir-autogen, elixir-format
+msgid "Requested"
+msgstr "Demandé"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:27
+#, elixir-autogen, elixir-format
+msgid "Requests"
+msgstr "Demandes"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:249
+#, elixir-autogen, elixir-format
+msgid "Sent"
+msgstr "Envoyé"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:227
+#, elixir-autogen, elixir-format
+msgid "Sent Requests"
+msgstr "Demandes envoyées"
+
+#: lib/phoenix_kit_user_connections/web/connections.ex:40
+#, elixir-autogen, elixir-format
+msgid "Social relationships overview and management"
+msgstr "Aperçu et gestion des relations sociales"
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:8
+#, elixir-autogen, elixir-format
+msgid "Statistics"
+msgstr "Statistiques"
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:88
+#, elixir-autogen, elixir-format
+msgid "Two-way mutual relationships that require acceptance from both parties."
+msgstr "Relations mutuelles à double sens qui nécessitent l'accord des deux parties."
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:306
+#, elixir-autogen, elixir-format
+msgid "Unblock"
+msgstr "Débloquer"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:110
+#, elixir-autogen, elixir-format
+msgid "Unfollow"
+msgstr "Se désabonner"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:78
+#, elixir-autogen, elixir-format
+msgid "Unfollowed successfully"
+msgstr "Désabonnement effectué"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:153
+#, elixir-autogen, elixir-format
+msgid "User unblocked"
+msgstr "Utilisateur débloqué"
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:57
+#, elixir-autogen, elixir-format
+msgid "When disabled, the connections interface will not be accessible"
+msgstr "Lorsqu'il est désactivé, l'interface des connexions n'est pas accessible"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:86
+#, elixir-autogen, elixir-format
+msgid "You're not following anyone yet"
+msgstr "Vous ne suivez encore personne"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:125
+#, elixir-autogen, elixir-format
+msgid "Your Connections"
+msgstr "Vos connexions"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:44
+#, elixir-autogen, elixir-format
+msgid "Your Followers"
+msgstr "Vos abonnés"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:294
+#, elixir-autogen, elixir-format
+msgctxt "blocked on a date"
+msgid "Blocked"
+msgstr "Bloqué"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:297
+#, elixir-autogen, elixir-format
+msgid "Reason: %{reason}"
+msgstr "Motif : %{reason}"
+
+#: lib/phoenix_kit_user_connections.ex:142
+#, elixir-autogen, elixir-format
+msgid "Social relationships with follows, mutual connections, and blocking"
+msgstr "Relations sociales : abonnements, connexions mutuelles et blocages"

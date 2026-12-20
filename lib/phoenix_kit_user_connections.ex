@@ -41,6 +41,7 @@ defmodule PhoenixKitUserConnections do
   """
 
   use PhoenixKit.Module
+  use Gettext, backend: PhoenixKitUserConnections.Gettext
 
   import Ecto.Query, warn: false
   require Logger
@@ -84,14 +85,20 @@ defmodule PhoenixKitUserConnections do
     }
   end
 
-  @doc "Returns stats for the module card on the admin Modules page."
+  @doc """
+  Returns stats for the module card on the admin Modules page.
+
+  Core looks each label up in its own catalogue, which has no entry for these,
+  so the labels are translated here, in the reader's locale, with this
+  module's backend; core then shows them unchanged.
+  """
   def module_stats do
     config = get_config()
 
     [
-      %{label: "Follows", value: config[:follows_count] || 0},
-      %{label: "Connections", value: config[:connections_count] || 0},
-      %{label: "Blocks", value: config[:blocks_count] || 0}
+      %{label: gettext("Follows"), value: config[:follows_count] || 0},
+      %{label: gettext("Connections"), value: config[:connections_count] || 0},
+      %{label: gettext("Blocks"), value: config[:blocks_count] || 0}
     ]
   end
 
@@ -122,9 +129,17 @@ defmodule PhoenixKitUserConnections do
   def permission_metadata do
     %{
       key: "connections",
+      # Plain on purpose: with no `gettext_backend` core translates the label
+      # from its own catalogue, which covers more locales than this module's
+      # six and already has "Connections". Naming this backend would show
+      # English in the locales only core ships.
       label: "Connections",
       icon: "hero-link",
-      description: "Social relationships with follows, mutual connections, and blocking"
+      # Translated here: the Modules page card reads it through core's
+      # catalogue, which has no entry for this wording, so an already
+      # translated string passes through unchanged. Called per render, so it
+      # follows the reader's locale.
+      description: gettext("Social relationships with follows, mutual connections, and blocking")
     }
   end
 
@@ -133,7 +148,8 @@ defmodule PhoenixKitUserConnections do
     [
       Tab.new!(
         id: :admin_connections,
-        label: "Connections",
+        label: gettext_noop("Connections"),
+        gettext_backend: PhoenixKitUserConnections.Gettext,
         icon: "hero-link",
         path: "connections",
         priority: 600,

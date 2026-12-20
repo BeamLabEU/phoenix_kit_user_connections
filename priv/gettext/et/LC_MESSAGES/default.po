@@ -1,0 +1,367 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: et\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:207
+#, elixir-autogen, elixir-format
+msgid "Accept"
+msgstr "Nõustu"
+
+#: lib/phoenix_kit_user_connections/web/connections.ex:31
+#, elixir-autogen, elixir-format
+msgid "Access denied"
+msgstr "Juurdepääs keelatud"
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:32
+#, elixir-autogen, elixir-format
+msgid "Active blocks"
+msgstr "Aktiivsed blokeeringud"
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:27
+#, elixir-autogen, elixir-format
+msgid "Awaiting response"
+msgstr "Ootab vastust"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:32
+#, elixir-autogen, elixir-format
+msgid "Blocked"
+msgstr "Blokeeritud"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:274
+#, elixir-autogen, elixir-format
+msgid "Blocked Users"
+msgstr "Blokeeritud kasutajad"
+
+#: lib/phoenix_kit_user_connections.ex:101
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:30
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:95
+#, elixir-autogen, elixir-format
+msgid "Blocks"
+msgstr "Blokeeringud"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:258
+#, elixir-autogen, elixir-format
+msgid "Cancel"
+msgstr "Tühista"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:150
+#, elixir-autogen, elixir-format
+msgid "Connected"
+msgstr "Seotud"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:93
+#, elixir-autogen, elixir-format
+msgid "Connection accepted!"
+msgstr "Seos on vastu võetud!"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:108
+#, elixir-autogen, elixir-format
+msgid "Connection rejected"
+msgstr "Seos lükati tagasi"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:123
+#, elixir-autogen, elixir-format
+msgid "Connection removed"
+msgstr "Seos eemaldati"
+
+#: lib/phoenix_kit_user_connections.ex:100
+#: lib/phoenix_kit_user_connections.ex:151
+#: lib/phoenix_kit_user_connections/web/connections.ex:39
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:20
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:85
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:24
+#, elixir-autogen, elixir-format
+msgid "Connections"
+msgstr "Seosed"
+
+#: lib/phoenix_kit_user_connections/web/connections.ex:82
+#, elixir-autogen, elixir-format
+msgid "Connections disabled"
+msgstr "Seosed keelatud"
+
+#: lib/phoenix_kit_user_connections/web/connections.ex:81
+#, elixir-autogen, elixir-format
+msgid "Connections enabled"
+msgstr "Seosed lubatud"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:42
+#, elixir-autogen, elixir-format
+msgid "Connections module is disabled"
+msgstr "Seoste moodul on keelatud"
+
+#: lib/phoenix_kit_user_connections/web/connections.ex:25
+#, elixir-autogen, elixir-format
+msgid "Connections module is not enabled"
+msgstr "Seoste moodul pole lubatud"
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:55
+#, elixir-autogen, elixir-format
+msgid "Enable Connections Module"
+msgstr "Luba seoste moodul"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:98
+#, elixir-autogen, elixir-format
+msgid "Failed to accept request"
+msgstr "Taotluse vastuvõtmine ebaõnnestus"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:143
+#, elixir-autogen, elixir-format
+msgid "Failed to cancel request"
+msgstr "Taotluse tühistamine ebaõnnestus"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:113
+#, elixir-autogen, elixir-format
+msgid "Failed to reject request"
+msgstr "Taotluse tagasilükkamine ebaõnnestus"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:128
+#, elixir-autogen, elixir-format
+msgid "Failed to remove connection"
+msgstr "Seose eemaldamine ebaõnnestus"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:158
+#, elixir-autogen, elixir-format
+msgid "Failed to unblock user"
+msgstr "Blokeeringu eemaldamine ebaõnnestus"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:83
+#, elixir-autogen, elixir-format
+msgid "Failed to unfollow"
+msgstr "Jälgimise lõpetamine ebaõnnestus"
+
+#: lib/phoenix_kit_user_connections/web/connections.ex:88
+#, elixir-autogen, elixir-format
+msgid "Failed to update setting"
+msgstr "Seadistuse uuendamine ebaõnnestus"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:64
+#, elixir-autogen, elixir-format
+msgid "Followed you"
+msgstr "Hakkas sind jälgima"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:22
+#, elixir-autogen, elixir-format
+msgid "Followers"
+msgstr "Jälgijad"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:23
+#, elixir-autogen, elixir-format
+msgid "Following"
+msgstr "Jälgitavad"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:101
+#, elixir-autogen, elixir-format
+msgid "Following since"
+msgstr "Jälgimist alustatud"
+
+#: lib/phoenix_kit_user_connections.ex:99
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:15
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:75
+#, elixir-autogen, elixir-format
+msgid "Follows"
+msgstr "Jälgimised"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:175
+#, elixir-autogen, elixir-format
+msgid "Incoming Requests"
+msgstr "Saabunud taotlused"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:32
+#, elixir-autogen, elixir-format
+msgid "Manage your followers, following, and connections"
+msgstr "Halda oma jälgijaid, jälgitavaid ja seoseid"
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:42
+#, elixir-autogen, elixir-format
+msgid "Module Configuration"
+msgstr "Mooduli seadistus"
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:22
+#, elixir-autogen, elixir-format
+msgid "Mutual connections"
+msgstr "Vastastikused seosed"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:31
+#, elixir-autogen, elixir-format
+msgid "My Connections"
+msgstr "Minu seosed"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:279
+#, elixir-autogen, elixir-format
+msgid "No blocked users"
+msgstr "Blokeeritud kasutajaid pole"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:130
+#, elixir-autogen, elixir-format
+msgid "No connections yet"
+msgstr "Seoseid veel pole"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:49
+#, elixir-autogen, elixir-format
+msgid "No followers yet"
+msgstr "Jälgijaid veel pole"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:232
+#, elixir-autogen, elixir-format
+msgid "No pending outgoing requests"
+msgstr "Ootel väljaminevaid taotlusi pole"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:180
+#, elixir-autogen, elixir-format
+msgid "No pending requests"
+msgstr "Ootel taotlusi pole"
+
+#: lib/phoenix_kit_user_connections/web/connections.ex:57
+#, elixir-autogen, elixir-format
+msgid "Not authorized"
+msgstr "Luba puudub"
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:17
+#, elixir-autogen, elixir-format
+msgid "One-way follows"
+msgstr "Ühesuunalised jälgimised"
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:78
+#, elixir-autogen, elixir-format
+msgid "One-way relationships where User A follows User B without requiring consent."
+msgstr "Ühesuunalised suhted, kus kasutaja A jälgib kasutajat B ilma tema nõusolekuta."
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:25
+#, elixir-autogen, elixir-format
+msgid "Pending"
+msgstr "Ootel"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:81
+#, elixir-autogen, elixir-format
+msgid "People You Follow"
+msgstr "Inimesed, keda sa jälgid"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:43
+#, elixir-autogen, elixir-format
+msgid "Please log in"
+msgstr "Palun logi sisse"
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:98
+#, elixir-autogen, elixir-format
+msgid "Prevents all interaction between users. Blocking removes any existing follows and connections between the users."
+msgstr "Takistab igasugust suhtlust kasutajate vahel. Blokeerimine eemaldab kasutajate vahelised olemasolevad jälgimised ja seosed."
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:214
+#, elixir-autogen, elixir-format
+msgid "Reject"
+msgstr "Keeldu"
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:68
+#, elixir-autogen, elixir-format
+msgid "Relationship Types"
+msgstr "Suhete tüübid"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:159
+#, elixir-autogen, elixir-format
+msgid "Remove"
+msgstr "Eemalda"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:138
+#, elixir-autogen, elixir-format
+msgid "Request cancelled"
+msgstr "Taotlus tühistati"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:197
+#, elixir-autogen, elixir-format
+msgid "Requested"
+msgstr "Taotletud"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:27
+#, elixir-autogen, elixir-format
+msgid "Requests"
+msgstr "Taotlused"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:249
+#, elixir-autogen, elixir-format
+msgid "Sent"
+msgstr "Saadetud"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:227
+#, elixir-autogen, elixir-format
+msgid "Sent Requests"
+msgstr "Saadetud taotlused"
+
+#: lib/phoenix_kit_user_connections/web/connections.ex:40
+#, elixir-autogen, elixir-format
+msgid "Social relationships overview and management"
+msgstr "Sotsiaalsete suhete ülevaade ja haldus"
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:8
+#, elixir-autogen, elixir-format
+msgid "Statistics"
+msgstr "Statistika"
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:88
+#, elixir-autogen, elixir-format
+msgid "Two-way mutual relationships that require acceptance from both parties."
+msgstr "Kahesuunalised vastastikused suhted, mis nõuavad mõlema poole nõusolekut."
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:306
+#, elixir-autogen, elixir-format
+msgid "Unblock"
+msgstr "Eemalda blokeering"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:110
+#, elixir-autogen, elixir-format
+msgid "Unfollow"
+msgstr "Lõpeta jälgimine"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:78
+#, elixir-autogen, elixir-format
+msgid "Unfollowed successfully"
+msgstr "Jälgimine lõpetatud"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.ex:153
+#, elixir-autogen, elixir-format
+msgid "User unblocked"
+msgstr "Kasutaja blokeering eemaldati"
+
+#: lib/phoenix_kit_user_connections/web/connections.html.heex:57
+#, elixir-autogen, elixir-format
+msgid "When disabled, the connections interface will not be accessible"
+msgstr "Kui moodul on keelatud, pole seoste liides kättesaadav"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:86
+#, elixir-autogen, elixir-format
+msgid "You're not following anyone yet"
+msgstr "Sa ei jälgi veel kedagi"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:125
+#, elixir-autogen, elixir-format
+msgid "Your Connections"
+msgstr "Sinu seosed"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:44
+#, elixir-autogen, elixir-format
+msgid "Your Followers"
+msgstr "Sinu jälgijad"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:294
+#, elixir-autogen, elixir-format
+msgctxt "blocked on a date"
+msgid "Blocked"
+msgstr "Blokeeritud"
+
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:297
+#, elixir-autogen, elixir-format
+msgid "Reason: %{reason}"
+msgstr "Põhjus: %{reason}"
+
+#: lib/phoenix_kit_user_connections.ex:142
+#, elixir-autogen, elixir-format
+msgid "Social relationships with follows, mutual connections, and blocking"
+msgstr "Sotsiaalsed suhted: jälgimised, vastastikused seosed ja blokeerimine"
