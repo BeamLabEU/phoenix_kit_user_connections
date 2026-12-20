@@ -50,7 +50,7 @@ defmodule PhoenixKitUserConnections.Test.TextScan do
   end
 
   defp tokens("{" <> rest, buf, acc) do
-    {code, rest} = read_braces(rest, "", 1)
+    {code, rest} = read_braces(rest, "", 1, nil)
     tokens(rest, "", [{:expr, code}, {:text, buf} | acc])
   end
 
@@ -90,8 +90,13 @@ defmodule PhoenixKitUserConnections.Test.TextScan do
     if value =~ @letters, do: [{{:attr, name}, value}], else: []
   end
 
+  defp attribute_value("'" <> rest, name) do
+    {value, _} = split_at(rest, "'")
+    if value =~ @letters, do: [{{:attr, name}, value}], else: []
+  end
+
   defp attribute_value("{" <> rest, name) do
-    {code, _} = read_braces(rest, "", 1)
+    {code, _} = read_braces(rest, "", 1, nil)
     literal_offenders({:attr, name}, code)
   end
 
@@ -119,13 +124,32 @@ defmodule PhoenixKitUserConnections.Test.TextScan do
   defp read_tag(<<c::utf8, rest::binary>>, acc, d, q),
     do: read_tag(rest, acc <> <<c::utf8>>, d, q)
 
-  defp read_braces("", acc, _), do: {acc, ""}
-  defp read_braces(<<?{, rest::binary>>, acc, d), do: read_braces(rest, acc <> "{", d + 1)
-  defp read_braces(<<?}, rest::binary>>, acc, 1), do: {acc, rest}
-  defp read_braces(<<?}, rest::binary>>, acc, d), do: read_braces(rest, acc <> "}", d - 1)
+  # Quote-aware, like `split_args/5` and `skip_call/3`: a brace inside a string
+  # literal is text, not structure. Counting it either ended the expression
+  # early (a lone `}` flagged the rest of the string as a stray text node) or
+  # swallowed the rest of the file into it (a lone `{` hid the untranslated
+  # text after the expression from the scan). Every character still lands in
+  # `acc` — the quote state only steers the depth counting.
+  defp read_braces("", acc, _, _), do: {acc, ""}
 
-  defp read_braces(<<c::utf8, rest::binary>>, acc, d),
-    do: read_braces(rest, acc <> <<c::utf8>>, d)
+  defp read_braces(<<?\\, c, rest::binary>>, acc, d, q) when q != nil,
+    do: read_braces(rest, acc <> <<?\\, c>>, d, q)
+
+  defp read_braces(<<?{, rest::binary>>, acc, d, nil),
+    do: read_braces(rest, acc <> "{", d + 1, nil)
+
+  defp read_braces(<<?}, rest::binary>>, acc, 1, nil), do: {acc, rest}
+
+  defp read_braces(<<?}, rest::binary>>, acc, d, nil),
+    do: read_braces(rest, acc <> "}", d - 1, nil)
+
+  defp read_braces(<<q, rest::binary>>, acc, d, nil) when q in [?", ?'],
+    do: read_braces(rest, acc <> <<q>>, d, q)
+
+  defp read_braces(<<q, rest::binary>>, acc, d, q), do: read_braces(rest, acc <> <<q>>, d, nil)
+
+  defp read_braces(<<c::utf8, rest::binary>>, acc, d, q),
+    do: read_braces(rest, acc <> <<c::utf8>>, d, q)
 
   defp split_at(string, terminator) do
     case String.split(string, terminator, parts: 2) do

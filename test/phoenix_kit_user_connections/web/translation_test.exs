@@ -63,11 +63,13 @@ defmodule PhoenixKitUserConnections.Web.TranslationTest do
   end
 
   describe "no untranslated text left in the sources" do
-    # `{path, literal}` pairs that are deliberately plain.
+    # `{path, offender}` pairs that are deliberately plain. The offender
+    # tuple is matched whole, kind included, so the allowance cannot silently
+    # cover a different shape that reuses the same literal.
     @allow [
       # The permission label: no `gettext_backend`, so core's wider catalogue
       # translates it (see `permission_metadata/0`).
-      {"lib/phoenix_kit_user_connections.ex", "Connections"}
+      {"lib/phoenix_kit_user_connections.ex", {:label, "Connections"}}
     ]
 
     test "no HEEx text, attribute or expression literal sits outside a gettext call" do
@@ -82,8 +84,8 @@ defmodule PhoenixKitUserConnections.Web.TranslationTest do
     test "no flash, page title or label/description literal in the Elixir sources" do
       offenders =
         for path <- Path.wildcard("lib/**/*.ex"),
-            {_kind, literal} = offender <- path |> File.read!() |> TextScan.ex_offenders(),
-            {path, literal} not in @allow,
+            offender <- path |> File.read!() |> TextScan.ex_offenders(),
+            {path, offender} not in @allow,
             do: {path, offender}
 
       assert offenders == []
@@ -130,6 +132,26 @@ defmodule PhoenixKitUserConnections.Web.TranslationTest do
 
     test "flags a tab label literal" do
       assert [{:tab_label, "Foo"}] = heex(~s|<.nav_tabs tabs={[%{id: "a", label: "Foo"}]} />|)
+    end
+
+    test "flags a prose attribute in single quotes" do
+      assert [{{:attr, "title"}, "Hello"}] = heex(~s|<.x title='Hello' />|)
+    end
+
+    test "a brace inside a quoted string is text, not structure" do
+      # A lone closing brace used to end the {…} expression early, flagging
+      # the rest of the string as a stray text node.
+      assert heex(~s|<p>{gettext("a } b")}</p>|) == []
+
+      # A lone opening brace used to swallow the rest of the file into the
+      # expression, hiding the untranslated text after it from the scan.
+      assert [{:text, "Hello"}] = heex(~s|<p>{gettext("a { b")}</p><div>Hello</div>|)
+
+      # An escaped quote inside the string must not end it early either.
+      assert heex(~s|<p>{gettext("a \\" } b")}</p>|) == []
+
+      # Balanced braces in a string (the "%{reason}" shape) still scan clean.
+      assert heex(~s|<p>{gettext("Reason: %{reason}", reason: @r)}</p>|) == []
     end
 
     test "accepts gettext calls, identifiers and logic literals" do
