@@ -53,11 +53,7 @@
               <%= for follow <- @items do %>
                 <div class="flex items-center justify-between gap-3 p-3 bg-base-200 rounded-lg">
                   <div class="flex items-center gap-3 min-w-0">
-                    <div class="avatar placeholder shrink-0">
-                      <div class="bg-primary text-primary-content rounded-full w-10">
-                        <span class="text-lg">{String.first(follow.follower.email || "?")}</span>
-                      </div>
-                    </div>
+                    <.user_avatar user={follow.follower} size="md" class="shrink-0" />
                     <div class="min-w-0">
                       <p class="font-medium truncate">{follow.follower.email}</p>
                       <p class="text-sm text-base-content/50">
@@ -90,11 +86,7 @@
               <%= for follow <- @items do %>
                 <div class="flex items-center justify-between gap-3 p-3 bg-base-200 rounded-lg">
                   <div class="flex items-center gap-3 min-w-0">
-                    <div class="avatar placeholder shrink-0">
-                      <div class="bg-primary text-primary-content rounded-full w-10">
-                        <span class="text-lg">{String.first(follow.followed.email || "?")}</span>
-                      </div>
-                    </div>
+                    <.user_avatar user={follow.followed} size="md" class="shrink-0" />
                     <div class="min-w-0">
                       <p class="font-medium truncate">{follow.followed.email}</p>
                       <p class="text-sm text-base-content/50">
@@ -139,11 +131,7 @@
                   ) %>
                 <div class="flex items-center justify-between gap-3 p-3 bg-base-200 rounded-lg">
                   <div class="flex items-center gap-3 min-w-0">
-                    <div class="avatar placeholder shrink-0">
-                      <div class="bg-success text-success-content rounded-full w-10">
-                        <span class="text-lg">{String.first(other_user.email || "?")}</span>
-                      </div>
-                    </div>
+                    <.user_avatar user={other_user} size="md" class="shrink-0" />
                     <div class="min-w-0">
                       <p class="font-medium truncate">{other_user.email}</p>
                       <p class="text-sm text-base-content/50">
@@ -184,13 +172,7 @@
                 <%= for request <- @incoming_requests do %>
                   <div class="flex items-center justify-between gap-3 p-3 bg-warning/10 rounded-lg border border-warning/20">
                     <div class="flex items-center gap-3 min-w-0">
-                      <div class="avatar placeholder shrink-0">
-                        <div class="bg-warning text-warning-content rounded-full w-10">
-                          <span class="text-lg">
-                            {String.first(request.requester.email || "?")}
-                          </span>
-                        </div>
-                      </div>
+                      <.user_avatar user={request.requester} size="md" class="shrink-0" />
                       <div class="min-w-0">
                         <p class="font-medium truncate">{request.requester.email}</p>
                         <p class="text-sm text-base-content/50">
@@ -236,13 +218,7 @@
                 <%= for request <- @outgoing_requests do %>
                   <div class="flex items-center justify-between gap-3 p-3 bg-info/10 rounded-lg border border-info/20">
                     <div class="flex items-center gap-3 min-w-0">
-                      <div class="avatar placeholder shrink-0">
-                        <div class="bg-info text-info-content rounded-full w-10">
-                          <span class="text-lg">
-                            {String.first(request.recipient.email || "?")}
-                          </span>
-                        </div>
-                      </div>
+                      <.user_avatar user={request.recipient} size="md" class="shrink-0" />
                       <div class="min-w-0">
                         <p class="font-medium truncate">{request.recipient.email}</p>
                         <p class="text-sm text-base-content/50">
@@ -283,11 +259,7 @@
               <%= for block <- @items do %>
                 <div class="flex items-center justify-between gap-3 p-3 bg-error/10 rounded-lg border border-error/20">
                   <div class="flex items-center gap-3 min-w-0">
-                    <div class="avatar placeholder shrink-0">
-                      <div class="bg-error text-error-content rounded-full w-10">
-                        <span class="text-lg">{String.first(block.blocked.email || "?")}</span>
-                      </div>
-                    </div>
+                    <.user_avatar user={block.blocked} size="md" class="shrink-0" />
                     <div class="min-w-0">
                       <p class="font-medium truncate">{block.blocked.email}</p>
                       <p class="text-sm text-base-content/50">

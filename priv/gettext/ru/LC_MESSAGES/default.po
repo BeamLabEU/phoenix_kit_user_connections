@@ -11,7 +11,7 @@ msgstr ""
 "Language: ru\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100 != 11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10||n%100>=20) ? 1 : 2);\n"
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:207
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:189
 #, elixir-autogen, elixir-format
 msgid "Accept"
 msgstr "Принять"
@@ -36,7 +36,7 @@ msgstr "Ожидают ответа"
 msgid "Blocked"
 msgstr "Заблокированные"
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:274
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:250
 #, elixir-autogen, elixir-format
 msgid "Blocked Users"
 msgstr "Заблокированные пользователи"
@@ -48,12 +48,12 @@ msgstr "Заблокированные пользователи"
 msgid "Blocks"
 msgstr "Блокировки"
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:258
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:234
 #, elixir-autogen, elixir-format
 msgid "Cancel"
 msgstr "Отменить"
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:150
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:138
 #, elixir-autogen, elixir-format
 msgid "Connected"
 msgstr "Связь установлена"
@@ -143,7 +143,7 @@ msgstr "Не удалось отписаться"
 msgid "Failed to update setting"
 msgstr "Не удалось обновить настройку"
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:64
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:60
 #, elixir-autogen, elixir-format
 msgid "Followed you"
 msgstr "Подписался(-ась) на вас"
@@ -158,7 +158,7 @@ msgstr "Подписчики"
 msgid "Following"
 msgstr "Подписки"
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:101
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:93
 #, elixir-autogen, elixir-format
 msgid "Following since"
 msgstr "Вы подписались"
@@ -170,7 +170,7 @@ msgstr "Вы подписались"
 msgid "Follows"
 msgstr "Подписки"
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:175
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:163
 #, elixir-autogen, elixir-format
 msgid "Incoming Requests"
 msgstr "Входящие запросы"
@@ -195,12 +195,12 @@ msgstr "Взаимные связи"
 msgid "My Connections"
 msgstr "Мои связи"
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:279
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:255
 #, elixir-autogen, elixir-format
 msgid "No blocked users"
 msgstr "Нет заблокированных пользователей"
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:130
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:122
 #, elixir-autogen, elixir-format
 msgid "No connections yet"
 msgstr "Связей пока нет"
@@ -210,12 +210,12 @@ msgstr "Связей пока нет"
 msgid "No followers yet"
 msgstr "Подписчиков пока нет"
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:232
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:214
 #, elixir-autogen, elixir-format
 msgid "No pending outgoing requests"
 msgstr "Нет ожидающих исходящих запросов"
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:180
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:168
 #, elixir-autogen, elixir-format
 msgid "No pending requests"
 msgstr "Нет ожидающих запросов"
@@ -240,7 +240,7 @@ msgstr "Односторонние отношения: пользователь 
 msgid "Pending"
 msgstr "Ожидает"
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:81
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:77
 #, elixir-autogen, elixir-format
 msgid "People You Follow"
 msgstr "Люди, на которых вы подписаны"
@@ -255,7 +255,7 @@ msgstr "Войдите в систему"
 msgid "Prevents all interaction between users. Blocking removes any existing follows and connections between the users."
 msgstr "Запрещает любое взаимодействие между пользователями. При блокировке удаляются все существующие подписки и связи между ними."
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:214
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:196
 #, elixir-autogen, elixir-format
 msgid "Reject"
 msgstr "Отклонить"
@@ -265,7 +265,7 @@ msgstr "Отклонить"
 msgid "Relationship Types"
 msgstr "Типы отношений"
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:159
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:147
 #, elixir-autogen, elixir-format
 msgid "Remove"
 msgstr "Удалить"
@@ -275,7 +275,7 @@ msgstr "Удалить"
 msgid "Request cancelled"
 msgstr "Запрос отменён"
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:197
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:179
 #, elixir-autogen, elixir-format
 msgid "Requested"
 msgstr "Запрос отправлен"
@@ -285,12 +285,12 @@ msgstr "Запрос отправлен"
 msgid "Requests"
 msgstr "Запросы"
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:249
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:225
 #, elixir-autogen, elixir-format
 msgid "Sent"
 msgstr "Отправлено"
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:227
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:209
 #, elixir-autogen, elixir-format
 msgid "Sent Requests"
 msgstr "Отправленные запросы"
@@ -310,12 +310,12 @@ msgstr "Статистика"
 msgid "Two-way mutual relationships that require acceptance from both parties."
 msgstr "Двусторонние взаимные отношения, для которых нужно согласие обеих сторон."
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:306
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:278
 #, elixir-autogen, elixir-format
 msgid "Unblock"
 msgstr "Разблокировать"
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:110
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:102
 #, elixir-autogen, elixir-format
 msgid "Unfollow"
 msgstr "Отписаться"
@@ -335,12 +335,12 @@ msgstr "Пользователь разблокирован"
 msgid "When disabled, the connections interface will not be accessible"
 msgstr "Если модуль отключён, интерфейс связей будет недоступен"
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:86
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:82
 #, elixir-autogen, elixir-format
 msgid "You're not following anyone yet"
 msgstr "Вы пока ни на кого не подписаны"
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:125
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:117
 #, elixir-autogen, elixir-format
 msgid "Your Connections"
 msgstr "Ваши связи"
@@ -350,13 +350,13 @@ msgstr "Ваши связи"
 msgid "Your Followers"
 msgstr "Ваши подписчики"
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:294
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:266
 #, elixir-autogen, elixir-format
 msgctxt "blocked on a date"
 msgid "Blocked"
 msgstr "Заблокирован"
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:297
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:269
 #, elixir-autogen, elixir-format
 msgid "Reason: %{reason}"
 msgstr "Причина: %{reason}"
