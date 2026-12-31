@@ -11,7 +11,7 @@ msgstr ""
 "Language: en\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:207
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:189
 #, elixir-autogen, elixir-format
 msgid "Accept"
 msgstr ""
@@ -36,7 +36,7 @@ msgstr ""
 msgid "Blocked"
 msgstr ""
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:274
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:250
 #, elixir-autogen, elixir-format
 msgid "Blocked Users"
 msgstr ""
@@ -48,12 +48,12 @@ msgstr ""
 msgid "Blocks"
 msgstr ""
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:258
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:234
 #, elixir-autogen, elixir-format
 msgid "Cancel"
 msgstr ""
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:150
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:138
 #, elixir-autogen, elixir-format
 msgid "Connected"
 msgstr ""
@@ -143,7 +143,7 @@ msgstr ""
 msgid "Failed to update setting"
 msgstr ""
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:64
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:60
 #, elixir-autogen, elixir-format
 msgid "Followed you"
 msgstr ""
@@ -158,7 +158,7 @@ msgstr ""
 msgid "Following"
 msgstr ""
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:101
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:93
 #, elixir-autogen, elixir-format
 msgid "Following since"
 msgstr ""
@@ -170,7 +170,7 @@ msgstr ""
 msgid "Follows"
 msgstr ""
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:175
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:163
 #, elixir-autogen, elixir-format
 msgid "Incoming Requests"
 msgstr ""
@@ -195,12 +195,12 @@ msgstr ""
 msgid "My Connections"
 msgstr ""
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:279
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:255
 #, elixir-autogen, elixir-format
 msgid "No blocked users"
 msgstr ""
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:130
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:122
 #, elixir-autogen, elixir-format
 msgid "No connections yet"
 msgstr ""
@@ -210,12 +210,12 @@ msgstr ""
 msgid "No followers yet"
 msgstr ""
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:232
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:214
 #, elixir-autogen, elixir-format
 msgid "No pending outgoing requests"
 msgstr ""
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:180
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:168
 #, elixir-autogen, elixir-format
 msgid "No pending requests"
 msgstr ""
@@ -240,7 +240,7 @@ msgstr ""
 msgid "Pending"
 msgstr ""
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:81
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:77
 #, elixir-autogen, elixir-format
 msgid "People You Follow"
 msgstr ""
@@ -255,7 +255,7 @@ msgstr ""
 msgid "Prevents all interaction between users. Blocking removes any existing follows and connections between the users."
 msgstr ""
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:214
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:196
 #, elixir-autogen, elixir-format
 msgid "Reject"
 msgstr ""
@@ -265,7 +265,7 @@ msgstr ""
 msgid "Relationship Types"
 msgstr ""
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:159
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:147
 #, elixir-autogen, elixir-format
 msgid "Remove"
 msgstr ""
@@ -275,7 +275,7 @@ msgstr ""
 msgid "Request cancelled"
 msgstr ""
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:197
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:179
 #, elixir-autogen, elixir-format
 msgid "Requested"
 msgstr ""
@@ -285,12 +285,12 @@ msgstr ""
 msgid "Requests"
 msgstr ""
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:249
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:225
 #, elixir-autogen, elixir-format
 msgid "Sent"
 msgstr ""
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:227
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:209
 #, elixir-autogen, elixir-format
 msgid "Sent Requests"
 msgstr ""
@@ -310,12 +310,12 @@ msgstr ""
 msgid "Two-way mutual relationships that require acceptance from both parties."
 msgstr ""
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:306
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:278
 #, elixir-autogen, elixir-format
 msgid "Unblock"
 msgstr ""
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:110
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:102
 #, elixir-autogen, elixir-format
 msgid "Unfollow"
 msgstr ""
@@ -335,12 +335,12 @@ msgstr ""
 msgid "When disabled, the connections interface will not be accessible"
 msgstr ""
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:86
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:82
 #, elixir-autogen, elixir-format
 msgid "You're not following anyone yet"
 msgstr ""
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:125
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:117
 #, elixir-autogen, elixir-format
 msgid "Your Connections"
 msgstr ""
@@ -350,13 +350,13 @@ msgstr ""
 msgid "Your Followers"
 msgstr ""
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:294
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:266
 #, elixir-autogen, elixir-format
 msgctxt "blocked on a date"
 msgid "Blocked"
 msgstr ""
 
-#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:297
+#: lib/phoenix_kit_user_connections/web/user_connections.html.heex:269
 #, elixir-autogen, elixir-format
 msgid "Reason: %{reason}"
 msgstr ""
