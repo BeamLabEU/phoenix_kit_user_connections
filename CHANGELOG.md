@@ -2,6 +2,22 @@
 
 All notable changes to PhoenixKitUserConnections will be documented in this file.
 
+## 0.6.0 - 2027-01-01
+
+### Added
+
+- **The module's pages are translated** into Estonian, Russian, Ukrainian, German and French, from its own Gettext backend (`PhoenixKitUserConnections.Gettext`): both pages, their messages, the admin tab, and the statistics and description that core shows for the module. Changeset errors returned by the public API stay in English.
+
+### Changed
+
+- **Requires `phoenix_kit` `>= 3.15.0 and < 4.0.0`** (was `>= 3.10.0 and < 4.0.0`): 3.15.0 is the first core with the shared migration reader this release uses. Hosts on an older core stay on 0.5.0 until they upgrade. The module's migration chain stays at V1.
+- **People on the user page are shown with core's avatar**: their uploaded, sign-in provider or Gravatar picture, or their initials when they have none. The page can now load pictures from other sites, so a host with a strict Content-Security-Policy must allow the picture hosts (core's `guides/content-security-policy.md`).
+- The migration chain reads and writes its version, and checks the schema prefix, through core's `PhoenixKit.Migrations.ModuleChain`. The marker format is the same, so installed sites read the same version. A prefix with upper-case letters is now refused, as core's own install does.
+
+### Fixed
+
+- A database that could not be read was reported as "module not installed" (version 0), which could make `mix phoenix_kit.update` generate a migration that was not needed. It now raises, and core reports the version as unreadable.
+
 ## 0.5.0 - 2026-12-05
 
 ### Changed

@@ -16,7 +16,7 @@ Social relationships module for [PhoenixKit](https://github.com/BeamLabEU/phoeni
 Add to your `mix.exs` dependencies:
 
 ```elixir
-{:phoenix_kit_user_connections, "~> 0.5"}
+{:phoenix_kit_user_connections, "~> 0.6"}
 ```
 
 Requires `phoenix_kit` 3.15.0 or later (any core 3.x).
