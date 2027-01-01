@@ -8,10 +8,10 @@ defmodule PhoenixKitUserConnections.Migrations do
   ## What V1 is
 
   An ADOPTION step for the six tables core's chain creates for this module:
-  `phoenix_kit_user_follows`, `phoenix_kit_user_follows_history`, `phoenix_kit_user_connections`, `phoenix_kit_user_connections_history`, `phoenix_kit_user_blocks` and `phoenix_kit_user_blocks_history`. Their shape is core's V135 baseline plus V188, the three unique indexes (one follow per pair, one block per pair, one connection per requester and recipient) that V188 creates after removing duplicate rows. The statements below re-state what a fresh core install builds today, with core's exact object names. The `:phoenix_kit` floor (3.14.1, held by `test/core_pin_conformance_test.exs`) is well past V188 (core 2.22.3): on an older core, V1's unique indexes would meet those duplicates and fail.
+  `phoenix_kit_user_follows`, `phoenix_kit_user_follows_history`, `phoenix_kit_user_connections`, `phoenix_kit_user_connections_history`, `phoenix_kit_user_blocks` and `phoenix_kit_user_blocks_history`. Their shape is core's V135 baseline plus V188, the three unique indexes (one follow per pair, one block per pair, one connection per requester and recipient) that V188 creates after removing duplicate rows. The statements below re-state what a fresh core install builds today, with core's exact object names. The `:phoenix_kit` floor (3.15.0, held by `test/core_pin_conformance_test.exs`) is well past V188 (core 2.22.3): on an older core, V1's unique indexes would meet those duplicates and fail.
 
     * On every existing install the tables are already there: each `CREATE
-      TABLE IF NOT EXISTS`, guarded `DO $$ … pg_constraint … $$` block and
+      TABLE IF NOT EXISTS`, `ModuleChain.guarded_constraint/4` block and
       `CREATE INDEX IF NOT EXISTS` finds its target and does nothing. The only
       new object is the `pkucn_schema:1` marker.
     * On an install whose core no longer creates the tables, the same
@@ -51,10 +51,9 @@ defmodule PhoenixKitUserConnections.Migrations do
   alias PhoenixKit.Migrations.ModuleChain
 
   @current_version 1
-  @marker_prefix "pkucn_schema:"
   @version_table "phoenix_kit_user_connections"
   # A namespaced marker; a table without one (or with a foreign comment) reads 0.
-  @marker [marker_prefix: @marker_prefix]
+  @marker [marker_prefix: "pkucn_schema:"]
 
   @spec current_version() :: pos_integer()
   def current_version, do: @current_version
@@ -104,7 +103,7 @@ defmodule PhoenixKitUserConnections.Migrations do
 
   @doc """
   The SQL `up/1` executes, as data — the testable single source. Every
-  statement is idempotent (`IF NOT EXISTS` / guarded `DO $$` block /
+  statement is idempotent (`IF NOT EXISTS` / a guarded `DO` block /
   `COMMENT`), so it is safe to replay on an install where core already created
   the tables and on one with none of them.
 
@@ -126,7 +125,7 @@ defmodule PhoenixKitUserConnections.Migrations do
 
     List.flatten([
       v1_statements(prefix, p),
-      "COMMENT ON TABLE #{p}#{@version_table} IS '#{@marker_prefix}#{target}'"
+      marker_statement(prefix, target)
     ])
   end
 
@@ -138,11 +137,15 @@ defmodule PhoenixKitUserConnections.Migrations do
     p = "#{prefix}."
 
     if target > 0 do
-      ["COMMENT ON TABLE #{p}#{@version_table} IS '#{@marker_prefix}#{target}'"]
+      [marker_statement(prefix, target)]
     else
       ["COMMENT ON TABLE #{p}#{@version_table} IS NULL"]
     end
   end
+
+  # Core writes the marker in the format its reader parses.
+  defp marker_statement(prefix, version),
+    do: ModuleChain.version_comment(@version_table, version, [prefix: prefix] ++ @marker)
 
   # ── V1: adoption of the tables core's chain creates ─────────────────────
 

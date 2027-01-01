@@ -8,8 +8,17 @@ defmodule PhoenixKitUserConnections.MigrationsVersionTest do
   use ExUnit.Case, async: false
 
   alias Ecto.Adapters.SQL.Sandbox
+  alias PhoenixKit.Migrations.ModuleChain
   alias PhoenixKitUserConnections.Migrations, as: Chain
   alias PhoenixKitUserConnections.Test.Repo, as: VersionRepo
+
+  defmodule FailingRepo do
+    def query(_sql, _params, _opts), do: {:error, %DBConnection.ConnectionError{message: "down"}}
+  end
+
+  defmodule ExitingRepo do
+    def query(_sql, _params, _opts), do: exit(:noproc)
+  end
 
   @moduletag :integration
 
@@ -52,6 +61,21 @@ defmodule PhoenixKitUserConnections.MigrationsVersionTest do
 
   test "the test database's own install reads the current version" do
     assert Chain.migrated_version_runtime() == Chain.current_version()
+  end
+
+  # The point of reading through core: 0 means "not installed", and core's update
+  # task answers it with a migration that runs the chain from V1.
+  test "a catalog that cannot be read raises instead of reading 0" do
+    previous = Application.fetch_env!(:phoenix_kit, :repo)
+    on_exit(fn -> Application.put_env(:phoenix_kit, :repo, previous) end)
+
+    for repo <- [FailingRepo, ExitingRepo] do
+      Application.put_env(:phoenix_kit, :repo, repo)
+
+      assert_raise ModuleChain.UnreadableError, fn ->
+        Chain.migrated_version_runtime(prefix: @prefix)
+      end
+    end
   end
 
   test "an invalid prefix raises instead of reading 0" do

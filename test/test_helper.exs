@@ -50,5 +50,4 @@ repo_available =
   end
 
 exclude = if repo_available, do: [], else: [:integration]
-
 ExUnit.start(exclude: exclude)

@@ -113,9 +113,11 @@ test/
   phoenix_kit_user_connections/gettext_test.exs        # backend lookups, tab/permission labels, po completeness and shape
   phoenix_kit_user_connections/web/translation_test.exs  # admin page per locale, source scan (+ its fail-first cases)
   integration/translated_pages_test.exs   # user page per locale (needs the database)
+  integration/user_page_avatars_test.exs  # core's avatar in all six lists (needs the database)
   support/text_scan.ex, support/page_render.ex  # the scanner and the render helpers
   schema_prefix_conformance_test.exs       # SchemaPrefix guard
   phoenix_kit_user_connections/migrations_test.exs  # the chain's SQL, pinned
+  phoenix_kit_user_connections/migrations_version_test.exs  # what the version reader answers (needs the database)
   integration/migrations_build_alone_test.exs       # the chain builds the tables without core
   support/test_repo.ex                     # PhoenixKitUserConnections.Test.Repo
 ```
@@ -148,7 +150,10 @@ Owns a versioned chain: `PhoenixKitUserConnections.Migrations` via
 `migration_module/0`, marker `pkucn_schema:<N>` as a `COMMENT ON TABLE` on
 `phoenix_kit_user_connections` (none reads as 0), currently **V1**. The SQL is
 data (`up_statements/2`, `down_statements/2`); `up/1` / `down/1` `execute/1` it,
-so they only work inside an `Ecto.Migration` run. `mix phoenix_kit.update` runs
+so they only work inside an `Ecto.Migration` run.
+The marker, prefix and constraint guards go through core's
+`PhoenixKit.Migrations.ModuleChain`: a catalog that cannot be read raises
+`UnreadableError` and never reads as 0, and a prefix must be lower case. `mix phoenix_kit.update` runs
 core's chain, then a generated wrapper calling `up(prefix:, version:)`.
 
 - **V1 adopts the six tables core's chain creates** (`phoenix_kit_user_follows`,

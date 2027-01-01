@@ -96,3 +96,15 @@ Each claim the PR makes about core was checked against the locked core
   covered it.
 - `test/support/text_scan.ex` was read for intent, not audited line by line.
   Its fail-first cases in `translation_test.exs` pin the shapes it recognises.
+
+## Re-check against core 3.15.0 (2027-01-01)
+
+The review above was done on core 3.12.0. Checked again with 3.15.0 as the
+floor:
+
+- `Tab.localized_label/1` still translates through `gettext_backend:`.
+- `leave_host_locale?/1` still recognises the kit's views by the
+  `"Elixir.PhoenixKit"` name prefix, so the AGENTS.md landmine stands.
+- `<.time_ago>` still renders the server's text by default. The new `live` mode
+  is opt-in and not used here.
+- The translation tests pass on 3.15.0. No change needed.
